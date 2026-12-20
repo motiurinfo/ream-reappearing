@@ -15,7 +15,7 @@ keywords:
   - dynamic analysis
 preferred-citation:
   type: article
-  title: "Will This Explanation Survive a Second Run? Calibrating and Training Android Malware Explanations on Real Re-executions"
+  title: "Will This Explanation Survive a Change of Environment? Calibrating and Training Android Malware Explanations on Paired Device and Emulator Runs"
   authors:
     - given-names: Sheikh Shah Mohammad Motiur
       family-names: Rahman

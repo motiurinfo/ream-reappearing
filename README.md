@@ -1,38 +1,41 @@
 # REAM: Reappearing Explanations for Android Malware
 
 REAM tests whether the features that explain a malware verdict reappear when the same app
-is executed again, and offers two ways to make them reappear more often. This repository
+is executed in another environment, and offers two ways to make them reappear more often. This repository
 holds the code, results and paper source for:
 
-> S. S. M. M. Rahman and T. Islam, *"Will This Explanation Survive a Second Run? Calibrating
-> and Training Android Malware Explanations on Real Re-executions."* Manuscript, 2026.
+> S. S. M. M. Rahman and T. Islam, *"Will This Explanation Survive a Change of Environment?
+> Calibrating and Training Android Malware Explanations on Paired Device and Emulator Runs."*
+> Manuscript, 2026.
 
 Detectors of Android malware can name the features behind a verdict, and analysts act on
-them. The paper measures how often those features are still named in a second execution,
-and uses apps that were executed twice to make explanations more dependable.
+them. The paper measures how often those features are still named when the app runs on an
+emulator instead of a phone, and uses apps executed in both environments to make
+explanations more dependable.
 
 ## Main results
 
 Each KronoDroid app was run once on a real phone and once on an emulator (62,765 pairs). A
-feature *reappears* if it is in the top 10 of both runs with the same sign.
+feature *reappears* if it is in the top 10 of both runs with the same sign. The phone run is
+explained; the emulator run is the rerun.
 
 | | LightGBM | Neural network |
 |---|---|---|
-| Apps whose verdict changes in the second run | 12% | 15% |
-| Top-10 features that reappear in the second run | 45% | 36% |
+| Apps whose verdict changes in the emulator run | 12% | 15% |
+| Top-10 features that reappear in the emulator run | 45% | 36% |
 | The same, estimated with mild synthetic noise | 81% | 84% |
 
-- **Filtering the explanation.** A filter calibrated on real second runs reports only
+- **Filtering the explanation.** A filter calibrated on real paired runs reports only
   features that are likely to reappear, or none. On held-out apps of the same period, the
   average share that fails to reappear stays below the 10% target. About 500 apps executed
-  twice are enough for this. New apps need only one run.
+  in both environments are enough for this. New apps need only one run.
 - **Training the detector.** A network trained so that its explanations agree across the
-  two runs raises agreement above chance from 0.23 to 0.39 on apps not opened before. It
+  two runs raises agreement above chance from 0.23 to 0.39 on apps not used before. It
   costs 1.3 points of accuracy against LightGBM, and its top features influence the output
   less.
 
 **Limits**
-- The two runs differ in environment, so exact repeats may vary less.
+- The two runs differ in device and processor, so repeats in one environment may vary less.
 - For newer apps (2014-2020) the average error stays low mainly because over a third of
   them receive no explanation.
 - On the second dataset (CCCS) the filter was not consistently better than simple scores.
@@ -44,7 +47,7 @@ feature *reappears* if it is in the top 10 of both runs with the same sign.
 experiments/            # one folder per test; DECISION_RULE.md holds its criteria
   confirm_rerun/        #   filter, LightGBM; also the shared data loading and splits
   followup_rerun/       #   neural network and random forest; influence of the features
-  synthetic_control/    #   real second runs against synthetic noise
+  synthetic_control/    #   real paired runs against synthetic noise
   correlated/           #   check with correlated features removed
   breakdown/            #   descriptive: chance level, features, environments
   sealed_time/          #   newer apps, 2014-2020
@@ -133,7 +136,7 @@ follow-up, newer-apps and synthetic-noise tests.
   registered publicly. Missed criteria are reported in the paper.
 - Apps were divided by file hash into pilot, confirmation and sealed sets. The sealed sets
   were used once. Running them again reproduces our results but is not a new test.
-- 2,030 apps are still unused and reserved for a study with exact repeats. They are listed
+- 2,030 apps are still unused and reserved for a study with repeated runs in one environment. They are listed
   in `experiments/guarantee/reserved_for_repeat_runs.csv`. Please do not use them for
   development.
 - The files listed in `experiments/stable_detector/confirm_hashes.txt` were fixed before the

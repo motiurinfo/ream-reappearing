@@ -18,9 +18,9 @@
 \def\textpagefraction{.001}
 \linenumbers
 
-\shorttitle{Will This Explanation Survive a Second Run?}
+\shorttitle{Will This Explanation Survive a Change of Environment?}
 \shortauthors{S.S.M.M. Rahman and T. Islam}
-\title[mode=title]{Will This Explanation Survive a Second Run? Calibrating and Training Android Malware Explanations on Real Re-executions}
+\title[mode=title]{Will This Explanation Survive a Change of Environment? Calibrating and Training Android Malware Explanations on Paired Device and Emulator Runs}
 \author[inst1,inst2]{Sheikh Shah Mohammad Motiur Rahman}[orcid=0000-0001-5278-5186]
 \cormark[1]
 \ead{sheikh.rahman@umontreal.ca}
@@ -42,11 +42,11 @@
 \cortext[cor1]{Corresponding author}
 
 \begin{abstract}
-Security analysts act on the reasons that a malware detector gives: they write rules, dismiss alerts or decide where to look next. We show that these reasons often do not survive a second execution of the same app. Using 62,765 Android apps run on both a real device and an emulator, we find that only 45\% of a fixed detector's top-10 features reappear in the second run (36\% for a neural network). Mild synthetic noise, a common stability check, suggests over 80\%. Noise cannot replace real second runs: when selectors are built on it, 30--59\% of the features they report fail to reappear. We therefore use real runs in two defences. The first reports only features that are likely to reappear, or none, and keeps the average error below a 10\% target on held-out apps from the same period; about 500 apps executed twice are enough. The second trains a detector whose explanations agree across runs. On apps not used before, it raises agreement above chance from 0.23 to 0.39 in all ten random splits, at a cost of 1.3 points of accuracy against gradient boosting and less influential reasons. For newer apps the error stays low mainly because fewer apps are explained. The two runs differ in environment, so exact repeats may vary less.
+Security analysts act on the reasons that a malware detector gives: they write rules, dismiss alerts or decide where to look next. Such reasons should hold wherever the app runs, but a behavioural detector sees one execution in one environment. Using 62,765 Android apps executed on both a real phone and an emulator, we find that only 45\% of a fixed detector's top-10 features for the phone run reappear in the emulator run (36\% for a neural network). Mild synthetic noise, a common stability check, suggests over 80\%. Noise cannot replace real paired runs: when selectors are built on it, 30--59\% of the features they report fail to reappear. We therefore use real pairs in two defences. The first reports only features that are likely to reappear, or none, and keeps the average error below a 10\% target on held-out apps from the same period; about 500 apps executed in both environments are enough. The second trains a detector whose explanations agree across runs. On apps not used before, it raises agreement above chance from 0.23 to 0.39 in all ten random splits, at a cost of 1.3 points of accuracy against gradient boosting and less influential reasons. For newer apps the error stays low mainly because fewer apps are explained. The two runs differ in device and processor, so repeats in one environment may vary less.
 \end{abstract}
 
 \begin{highlights}
-\item Over half of a detector's top-10 reasons typically change when an app is rerun
+\item Over half of a detector's top-10 reasons change between phone and emulator runs
 \item Mild synthetic noise suggests that over 80\% of the same reasons would survive
 \item A learned selector reports only features likely to reappear, with error below 10\%
 \item Training on paired runs raises agreement above chance from 0.23 to 0.39
@@ -59,9 +59,9 @@ Android malware \sep explainable machine learning \sep explanation stability \se
 \maketitle
 
 \section{Introduction}\label{sec:intro}
-Run the same Android app once on a real device and once on an emulator, and a malware detector will usually give the same verdict, but for largely different reasons. With one fixed detector, the verdict changes for 12\% of apps. The reasons change far more: of the ten features that contributed most to the first verdict, only 45\% are still among the top ten, with the same sign, in the second run. For a neural network the share is 36\%.
+Run the same Android app once on a real device and once on an emulator, and a malware detector will usually give the same verdict, but for largely different reasons. With one fixed detector, the verdict changes for 12\% of apps. The reasons change far more: of the ten features that contributed most to the verdict on the phone, only 45\% are still among the top ten, with the same sign, in the emulator run. For a neural network the share is 36\%.
 
-This matters because the reasons are used. An analyst who reads that a verdict rests on certain system calls may write a detection rule around them, dismiss the alert because they look harmless, or decide what to examine next. Each of these steps assumes that the named features describe the app. If they describe only one execution, the rule may miss the same app elsewhere and the report may not be reproducible by a colleague. Figure~\ref{fig:example} shows such a case. The detector calls the app malware both times, but only four of its ten strongest reasons return, and the strongest one is not among them.
+This matters because the reasons are used. An analyst who reads that a verdict rests on certain system calls may write a detection rule around them, dismiss the alert because they look harmless, or decide what to examine next. Each of these steps assumes that the named features describe the app. Yet samples are usually analysed in a sandbox, while the same app runs on users' phones and in other teams' sandboxes. If the named features describe only one execution in one environment, a rule may miss the same app elsewhere and a colleague may not be able to reproduce the report. Figure~\ref{fig:example} shows such a case. The detector calls the app malware both times, but only four of its ten strongest reasons return, and the strongest one is not among them.
 
 \begin{figure}[!tb]
 \centering\includegraphics[width=.95\linewidth]{one_app_two_runs.pdf}
@@ -70,24 +70,24 @@ This matters because the reasons are used. An analyst who reads that a verdict r
 \end{figure}
 
 \paragraph{Why the problem goes unnoticed.}
-Explanations are now a common part of Android malware detectors, from API calls \citep{soi} to malicious code regions \citep{ipek}. Those two systems use static analysis, where the input is the same each time. Detectors based on runtime behaviour are different: their input is one recorded execution, and the next one will not be identical. Whether the explanation holds is rarely tested by executing the app again. Stability is normally checked by adding noise to the input, changing the explainer's random seed or retraining the model \citep{alvarez,warnecke,fan,fataki}. On our data this check gives false confidence. Mild synthetic noise suggests that 81--84\% of the top reasons would survive, where real second runs show 36--50\% across three detectors. Noise also does not help to pick out the reliable reasons. For our two main detectors, when selectors are built on noise, 30--59\% of the features they report fail to reappear.
+Explanations are now a common part of Android malware detectors, from API calls \citep{soi} to malicious code regions \citep{ipek}. Those two systems use static analysis, where the input is the same each time. Detectors based on runtime behaviour are different: their input is one recorded execution, and the next one will not be identical. Whether the explanation holds is rarely tested by executing the app again, and even less often in another environment. Stability is normally checked by adding noise to the input, changing the explainer's random seed or retraining the model \citep{alvarez,warnecke,fan,fataki}. On our data this check gives false confidence. Mild synthetic noise suggests that 81--84\% of the top reasons would survive, where real runs in the other environment show 36--50\% across three detectors. Noise also does not help to pick out the reliable reasons. For our two main detectors, when selectors are built on noise, 30--59\% of the features they report fail to reappear.
 
 \paragraph{Our approach.}
-We treat an explanation as evidence about an app, and test it as other evidence is tested: by repeating the observation. KronoDroid \citep{kronodroid} makes this possible, because many of its apps were executed in both environments. Matching them by file hash gives 62,765 pairs (Section~\ref{sec:data} and Table~\ref{tab:data}). We use the pairs to measure the problem and then to reduce it in two ways that a security team could apply. Neither needs a second run of a new app at the time of analysis.
+We treat an explanation as evidence about an app, and test it as other evidence is tested: by repeating the observation under different conditions. KronoDroid \citep{kronodroid} makes this possible, because many of its apps were executed in both environments. Matching them by file hash gives 62,765 pairs (Section~\ref{sec:data} and Table~\ref{tab:data}). We use the pairs to measure the problem and then to reduce it in two ways that a security team could apply. Neither needs a second run of a new app at the time of analysis.
 
-The first leaves the detector as it is and filters what the analyst sees. From apps that were executed twice, we learn which features tend to return. For a new app we report only those, or state that no reason is reliable enough. The second changes the detector. We train it on both runs of each app, with a penalty when the two explanations differ.
+The first leaves the detector as it is and filters what the analyst sees. From apps that were executed in both environments, we learn which features tend to return. For a new app we report only those, or state that no reason is reliable enough. The second changes the detector. We train it on both runs of each app, with a penalty when the two explanations differ.
 
 Our contributions are as follows.
 \begin{enumerate}
-\item \textbf{A security finding.} We show how much the explanation of an individual app changes between two real executions, for three detectors and against a chance level. The gap to synthetic noise remains after removing device-specific and correlated features (Sections~\ref{sec:change} and~\ref{sec:synthetic}).
-\item \textbf{Explanations with a controlled error.} Our filter keeps the average share of reported features that fail to return below a 10\% target, for held-out apps of the same period (Sections~\ref{sec:method} and~\ref{sec:period}). A stricter version controls the error among the apps that do receive an explanation. About 500 apps executed twice are enough for the average target (Section~\ref{sec:guarantee}).
+\item \textbf{A security finding.} We show how much the explanation of an individual app changes between a real execution on a phone and one on an emulator, for three detectors and against a chance level. The gap to synthetic noise remains after removing device-specific and correlated features (Sections~\ref{sec:change} and~\ref{sec:synthetic}).
+\item \textbf{Explanations with a controlled error.} Our filter keeps the average share of reported features that fail to return below a 10\% target, for held-out apps of the same period (Sections~\ref{sec:method} and~\ref{sec:period}). A stricter version controls the error among the apps that do receive an explanation. About 500 apps executed in both environments are enough for the average target (Section~\ref{sec:guarantee}).
 \item \textbf{A detector with more repeatable reasons.} On apps not used before, training on real pairs raises agreement above chance from 0.23 to 0.39. The cost is 1.3 points of accuracy against LightGBM, 0.6 points against the same network without the penalty, and top reasons that influence the output less (Section~\ref{sec:stable}).
 \item \textbf{Tests that could fail.} We wrote down the success criteria before each test on held-out apps and report those that were missed (Table~\ref{tab:rules}).
 \end{enumerate}
-To our knowledge, this is the first study to calibrate per-feature malware explanations on real re-executions, and the first to train a detector to keep its explanations consistent across them.
+To our knowledge, this is the first study to calibrate per-feature malware explanations on real executions in two environments, and the first to train a detector to keep its explanations consistent across them.
 
 \paragraph{Scope.}
-Three limits should be clear from the start. Our two runs differ in environment, so the results do not show how much an exact repeat would vary. The filter does not keep pace with a changing app population. For newer apps its average error stays low mainly because over a third of them receive no explanation (Section~\ref{sec:newer}). On a second dataset its advantage was not consistent (Section~\ref{sec:cccs}). Finally, a reason that returns is not necessarily correct or causal. Returning is only a minimum requirement: a reason that disappears when the app is run again is a weak basis for action.
+Three limits should be clear from the start. Our two runs differ in device and processor. The results therefore describe a change of environment and do not show how much a repeat in the same environment would vary. The filter does not keep pace with a changing app population. For newer apps its average error stays low mainly because over a third of them receive no explanation (Section~\ref{sec:newer}). On a second dataset its advantage was not consistent (Section~\ref{sec:cccs}). Finally, a reason that returns is not necessarily correct or causal. Returning is only a minimum requirement: a reason that disappears when the app is run elsewhere is a weak basis for action.
 
 \section{Related work}\label{sec:related}
 \paragraph{Behaviour that varies between executions.}
@@ -145,7 +145,7 @@ where both attributions explain the class predicted in run~A. The detector and t
 
 Some agreement is expected by chance, because a detector uses some features for most apps. We estimate this \emph{chance level} by replacing $x^B$ with the rerun of a different test app with the same predicted class. If $r$ is the reappearance rate and $c$ the chance level, the agreement above chance is $(r-c)/(1-c)$.
 
-A second run here is an execution in \emph{another environment}. It is not an identical repeat, and Section~\ref{sec:threats} discusses what this means.
+The rerun, run~B, is an execution in \emph{another environment}. It is not an identical repeat, and Section~\ref{sec:threats} discusses what this means.
 
 \section{Method}\label{sec:method}
 \begin{figure}[!tb]
@@ -159,7 +159,7 @@ A second run here is an execution in \emph{another environment}. It is not an id
 \node[o,below=9mm of p](c){Apps with two runs:\\train, then set $\hat\lambda$};
 \draw[->](a)--(d);\draw[->](d)--(p);\draw[->](p)--(t);\draw[->](t)--(r);\draw[->](c)--(p);\draw[->](c.north east)--(t.south west);
 \end{tikzpicture}
-\caption{Rerun-calibrated explanations. Second runs are needed only to train the predictor and to set the limit, and optionally to train the detector (Section~\ref{sec:train}). A new app needs one run.}\label{fig:pipeline}
+\caption{Rerun-calibrated explanations. Reruns are needed only to train the predictor and to set the limit, and optionally to train the detector (Section~\ref{sec:train}). A new app needs one run.}\label{fig:pipeline}
 \end{figure}
 
 Figure~\ref{fig:pipeline} gives an overview. The paired apps are split into four parts: one trains the detector, one trains a reappearance predictor, one calibrates a limit and one is for testing.
@@ -352,7 +352,7 @@ Here the detector sees each training app in only one environment (half of the pa
 
 \begin{figure}[!tb]
 \centering\includegraphics[width=.92\linewidth]{pairs_needed.pdf}
-\caption{Reappearing features reported per app by the number of apps executed twice, for the two guarantees, final test. The detector itself uses no pairs.}\label{fig:pairs}
+\caption{Reappearing features reported per app by the number of apps executed in both environments, for the two guarantees, final test. The detector itself uses no pairs.}\label{fig:pairs}
 \end{figure}
 
 \subsection{A detector trained for repeatable explanations}\label{sec:stable}
@@ -366,7 +366,7 @@ Without matching, 42\% of the network's top-10 features reappear; with it, 57\%.
 \input{tables/detector}
 \end{table}
 
-\paragraph{Does the real second run matter?}
+\paragraph{Does the real rerun matter?}
 Yes. The same penalty applied to noisy copies gives \emph{less} agreement than no penalty at all (0.19 against 0.23). Learning to resist this noise did not teach the network to resist a rerun. Matching hidden layers on the real pairs helps, but less: agreement is 0.26, and matching explanations gives 1.39 [1.36, 1.41] times as many features beyond chance.
 
 \paragraph{What it costs.}
@@ -406,7 +406,7 @@ Figure~\ref{fig:newer} shows that the averages hide a break. Up to 2016 the erro
 
 \section{Discussion}\label{sec:discussion}
 \paragraph{What this means for practice.}
-A top-10 list from one execution should not be read as a description of the app. If the goal is a rule or a report that must hold when the sample is run elsewhere, much of the list will not survive. A team that can run some of its samples twice can train a selector on those pairs and show its analysts the features that are likely to persist. About 500 such pairs were enough for the average target. With thousands of pairs, a team can also train the detector itself to give more repeatable reasons, if it can accept a small loss of accuracy. When the method reports nothing, the sensible response is a second run, not a lower limit. The full list remains useful for one question: why the detector gave this verdict on this trace.
+A top-10 list from one execution should not be read as a description of the app. If the goal is a rule or a report that must hold when the sample is run elsewhere, much of the list will not survive. A team that can run some of its samples in two environments, for example its sandbox and a phone, can train a selector on those pairs and show its analysts the features that are likely to persist. About 500 such pairs were enough for the average target. With thousands of pairs, a team can also train the detector itself to give more repeatable reasons, if it can accept a small loss of accuracy. When the method reports nothing, the sensible response is a second run, not a lower limit. The full list remains useful for one question: why the detector gave this verdict on this trace.
 
 \paragraph{What this means for evaluation.}
 Stability scores from synthetic noise should not be presented as evidence about real variation unless they have been checked against it. In our main dataset they were too optimistic, and the size of the error depended on the noise. Chance levels matter as well: a filter that raised agreement from 45\% to 72\% had added almost nothing above chance.
@@ -415,8 +415,8 @@ Stability scores from synthetic noise should not be presented as evidence about 
 Moving the limit can handle a moderate change, but not a sudden break. Once the predictor no longer separates features that persist from those that do not, moving the limit can only make the method report less. The share of apps without features is thus a useful warning sign: when it rises sharply, the predictor, and probably the detector, should be retrained on recent pairs. We did not test such retraining on the sealed apps.
 
 \section{Limitations}\label{sec:threats}
-\paragraph{The second run is in another environment.}
-KronoDroid compares a real device with an emulator. Our results combine the variation between executions with the difference between environments and cannot separate the two. Removing device-specific calls and aligning counts changes the result little, and the detectors were trained on data from both environments, so the effect is not simply a model applied to an unknown platform. Only repeated runs of the same app in one environment would isolate the first part. \citet{kaya} report that traces of the same malware family from one sandbox are mostly very similar, so explanations may change much less in an exact repeat than they do here. The two environments also use different processors, ARM and x86. The trained detector has the same limit: it may have learned to ignore what differs between the two environments, not chance variation between runs. We have set aside 2,030 apps, not used in any test, for a study with repeated runs. In CCCS, where both runs use an emulated environment, explanations change much less, though features, task and dataset differ too.
+\paragraph{The two runs differ in environment.}
+KronoDroid compares a real device with an emulator. This matches our question, because rules and reports must hold across environments. It also means that our results combine the variation between executions with the difference between environments and cannot separate the two. Removing device-specific calls and aligning counts changes the result little, and the detectors were trained on data from both environments, so the effect is not simply a model applied to an unknown platform. Only repeated runs of the same app in one environment would isolate the first part. \citet{kaya} report that traces of the same malware family from one sandbox are mostly very similar, so explanations may change much less in an exact repeat than they do here. The two environments also use different processors, ARM and x86. The trained detector has the same limit: it may have learned to ignore what differs between the two environments, not chance variation between runs. We have set aside 2,030 apps, not used in any test, for a study with repeated runs. In CCCS, where both runs use an emulated environment, explanations change much less, though features, task and dataset differ too.
 
 \paragraph{How the traces were recorded.}
 KronoDroid started each app with the monkey tool and recorded the system calls of its main process with strace for up to 60 seconds \citep{kronodroid}. The tracer attaches to a running process, and \citet{crossbench} note that it can attach after a variable delay and miss early calls. If this happened, part of the change between runs is due to measurement and not to the app.
@@ -434,7 +434,7 @@ App dates can be wrong or faked. The sealed stream mixes newer apps with a much 
 A feature can reappear and still be a poor description of malicious behaviour. Our influence test replaces features with values from other apps and can create unrealistic inputs. Results are limited to a list length of ten, two explainers and count features. Agreement between two runs can also be raised by making explanations generic; we subtract the chance level for this reason, but it is only one way to measure it.
 
 \section{Conclusion}\label{sec:conclusion}
-When the same Android app is executed again in another environment, over half of a detector's main reasons typically change, while mild synthetic noise suggests that most would survive. Learning from real pairs of executions makes it possible to report the few features that are likely to return, with a controlled error for apps from the same period. The same pairs can train a detector whose reasons return more often, for a small loss of accuracy and of influence on the output. Synthetic noise did neither job. The method cannot keep up with a changing app population: for newer apps it keeps the error down mainly by saying less. We suggest that explanations of behavioural detectors be tested, calibrated and, where enough pairs exist, trained on real re-executions.
+When the same Android app is executed on a phone and on an emulator, over half of a detector's main reasons typically change, while mild synthetic noise suggests that most would survive. Learning from real pairs of executions makes it possible to report the few features that are likely to return, with a controlled error for apps from the same period. The same pairs can train a detector whose reasons return more often, for a small loss of accuracy and of influence on the output. Synthetic noise did neither job. The method cannot keep up with a changing app population: for newer apps it keeps the error down mainly by saying less. We suggest that explanations of behavioural detectors be tested, calibrated and, where enough pairs exist, trained on real executions in more than one environment.
 
 \appendix
 \section{Earlier results that led to this study}\label{app:earlier}

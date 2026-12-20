@@ -111,6 +111,6 @@ tab("detector", "lrrrrrrrr", "& & \\multicolumn{3}{c}{Top 10} & \\multicolumn{3}
 b = pd.read_csv(R + "guarantee/confirm/pairs.csv").query("score=='learned'").groupby(["det", "goal", "pairs"]).good.mean(); f, ax = plt.subplots(1, 2, figsize=(6.6, 2.2), sharey=True, gridspec_kw=dict(wspace=.08))
 for a, k in zip(ax, D[:2]):
     for go, n, ls, mk, co in (("average", "Average error", "-", "o", COL[k]), ("explained", "Error among explained", "--", "s", "#666666")): q = b[(k, go)]; a.plot(q.index, q.values, ls=ls, marker=mk, ms=4.5, lw=1.8, c=co, label=n)
-    a.set_xscale("log"); a.set_xticks([50, 100, 200, 500, 1000, 2000], ["50", "100", "200", "500", "1,000", "2,000"]); a.minorticks_off(); a.set_ylim(0, 1.8); a.set_title(N[k], loc="left", color=INK, pad=18); a.set_xlabel("Apps executed twice", color=MUT); clean(a, "y")
+    a.set_xscale("log"); a.set_xticks([50, 100, 200, 500, 1000, 2000], ["50", "100", "200", "500", "1,000", "2,000"]); a.minorticks_off(); a.set_ylim(0, 1.8); a.set_title(N[k], loc="left", color=INK, pad=18); a.set_xlabel("Apps executed in both environments", color=MUT); clean(a, "y")
     a.legend(loc="lower left", bbox_to_anchor=(-.03, .95), ncol=2, frameon=False, fontsize=7, handlelength=2.4, labelcolor=INK)
 ax[0].set_ylabel("Reappearing features / app", color=MUT); save(f, "pairs_needed"); print("built final test")
