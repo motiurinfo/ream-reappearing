@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Datasets are third-party and not redistributed (see data/README.md)
+data/*
+!data/README.md
+*.parquet.tmp
+
+# Output of new runs (see "Run the experiments again" in README.md)
+out/
+paper/
+
+# Packaged copies of the paper for Overleaf or submission
+*.zip
+
+# Private submission documents
+cover-letter*
+*response-to-reviewers*
+
+# OS and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp

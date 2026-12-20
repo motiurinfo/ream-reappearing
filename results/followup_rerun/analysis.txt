@@ -1,0 +1,97 @@
+
+=== krono mlp === seeds 10 {'accA': 0.895, 'accB': 0.852, 'flip': 0.148, 'replic': 0.357, 'synreplic': 0.835}
+ C1 True C2 True C3 False C4 True | risk 0.085 max 0.091 | vs logistic 2.44x wins 10/10 | good 1.41 empty 0.154 | active risk 0.098
+              mean    min    max  misleads
+calib                                     
+jitter-0.3   0.585  0.529  0.641      True
+jitter-1.0   0.339  0.234  0.437      True
+marginal-20  0.248  0.170  0.329      True
+remove-20    0.303  0.181  0.427      True
+  {'F1': True, 'F2': True, 'F3': True, 'F4': True} | vs random A 4.98x B 4.12x min 3.42 | vs top-attribution rerun 1.163x min 0.904 | same run 0.703x | vs dropped rerun 1.74x min 1.39, full sets 0.99
+TEST 1 VERDICT: CARRIES OVER WITH LOWER COVERAGE 
+SYNTHETIC, MLP VERDICT: SUPPORTED
+TEST 2 mlp SUPPORTED
+                             auc   risk   size   good  empty  act_risk
+calib       score                                                     
+jitter-0.3  magnitude      0.590  0.585  7.190  2.834  0.004     0.605
+jitter-1.0  magnitude      0.590  0.339  1.345  0.629  0.384     0.501
+marginal-20 magnitude      0.590  0.248  0.867  0.434  0.526     0.486
+real        feat-rate      0.775  0.036  0.255  0.215  0.765     0.152
+            learned-nosyn  0.890  0.085  1.578  1.415  0.154     0.098
+            logistic       0.788  0.088  0.689  0.580  0.443     0.148
+            magnitude      0.590  0.088  0.314  0.190  0.794     0.463
+            rate*mag       0.788  0.089  0.669  0.556  0.468     0.149
+            synthetic      0.598  0.088  0.319  0.195  0.790     0.451
+remove-20   magnitude      0.590  0.303  1.144  0.542  0.442     0.498
+
+=== krono lgbm === seeds 10 {'accA': 0.906, 'accB': 0.873, 'flip': 0.116, 'replic': 0.447, 'synreplic': 0.808}
+ C1 True C2 True C3 True C4 True | risk 0.083 max 0.089 | vs logistic 2.73x wins 10/10 | good 2.02 empty 0.046 | active risk 0.074
+              mean    min    max  misleads
+calib                                     
+jitter-0.3   0.476  0.439  0.512      True
+jitter-1.0   0.206  0.145  0.242      True
+marginal-20  0.247  0.188  0.287      True
+remove-20    0.264  0.150  0.358      True
+  {'F1': True, 'F2': True, 'F3': False, 'F4': True} | vs random A 7.20x B 6.70x min 5.57 | vs top-attribution rerun 1.061x min 0.981 | same run 0.477x | vs dropped rerun 2.05x min 1.83, full sets 0.98
+ selection by the same rule, not a verdict: CARRIES OVER / SUPPORTED
+TEST 2 lgbm NOT SUPPORTED
+                             auc   risk   size   good  empty  act_risk
+calib       score                                                     
+jitter-0.3  magnitude      0.598  0.476  4.834  2.542  0.001     0.549
+jitter-1.0  magnitude      0.598  0.206  0.614  0.317  0.589     0.494
+marginal-20 magnitude      0.598  0.247  0.796  0.426  0.469     0.482
+real        feat-rate      0.778  0.002  0.019  0.017  0.981     0.111
+            learned-nosyn  0.906  0.083  2.190  2.016  0.046     0.074
+            logistic       0.783  0.095  0.841  0.739  0.197     0.173
+            magnitude      0.598  0.047  0.047  0.000  0.953     1.000
+            rate*mag       0.772  0.080  0.550  0.451  0.548     0.467
+            synthetic      0.625  0.047  0.047  0.000  0.953     1.000
+remove-20   magnitude      0.598  0.264  0.865  0.462  0.433     0.499
+
+=== cccs mlp (reported only) === seeds 10 {'accA': 0.247, 'accB': 0.257, 'flip': 0.14, 'replic': 0.782, 'synreplic': 0.885}
+ C1 True C2 True C3 True C4 True | risk 0.074 max 0.112 | vs synthetic 1.75x wins 10/10 | good 4.33 empty 0.013 | active risk 0.076
+              mean    min    max  misleads
+calib                                     
+jitter-0.3   0.184  0.122  0.261     False
+jitter-1.0   0.079  0.040  0.177     False
+marginal-20  0.033  0.007  0.100     False
+remove-20    0.032  0.006  0.102     False
+  {'F1': True, 'F2': False, 'F3': True, 'F4': True} | vs random A 5.22x B 4.76x min 4.03 | vs top-attribution rerun 0.984x min 0.887 | same run 0.960x | vs dropped rerun 2.03x min 1.62, full sets 0.68
+ selection by the same rule, not a verdict: CARRIES OVER / REJECTED
+                             auc   risk   size   good  empty  act_risk
+calib       score                                                     
+jitter-0.3  magnitude      0.683  0.184  8.638  6.978  0.002     0.213
+jitter-1.0  magnitude      0.683  0.079  2.523  2.298  0.111     0.093
+marginal-20 magnitude      0.683  0.033  0.749  0.698  0.505     0.069
+real        feat-rate      0.584  0.057  0.583  0.509  0.539     0.207
+            learned-nosyn  0.787  0.074  4.663  4.334  0.013     0.076
+            logistic       0.716  0.072  2.658  2.435  0.132     0.111
+            magnitude      0.683  0.077  2.453  2.218  0.150     0.094
+            rate*mag       0.678  0.075  2.717  2.465  0.179     0.108
+            synthetic      0.756  0.073  2.709  2.481  0.130     0.084
+remove-20   magnitude      0.683  0.032  0.679  0.630  0.524     0.069
+
+=== cccs lgbm (reported only) === seeds 10 {'accA': 0.35, 'accB': 0.361, 'flip': 0.184, 'replic': 0.842, 'synreplic': 0.903}
+ C1 True C2 False C3 True C4 True | risk 0.056 max 0.083 | vs synthetic 1.47x wins 8/10 | good 4.73 empty 0.095 | active risk 0.076
+              mean    min    max  misleads
+calib                                     
+jitter-0.3   0.128  0.100  0.159     False
+jitter-1.0   0.042  0.010  0.072     False
+marginal-20  0.025  0.007  0.056     False
+remove-20    0.027  0.007  0.072     False
+  {'F1': True, 'F2': False, 'F3': True, 'F4': True} | vs random A 8.10x B 7.11x min 5.21 | vs top-attribution rerun 0.945x min 0.755 | same run 0.927x | vs dropped rerun 1.86x min 1.20, full sets 0.54
+ selection by the same rule, not a verdict: DOES NOT CARRY OVER / REJECTED
+                             auc   risk   size   good  empty  act_risk
+calib       score                                                     
+jitter-0.3  magnitude      0.692  0.128  8.410  7.293  0.000     0.170
+jitter-1.0  magnitude      0.692  0.042  1.834  1.746  0.159     0.075
+marginal-20 magnitude      0.692  0.025  0.746  0.710  0.509     0.080
+real        feat-rate      0.598  0.049  1.041  0.957  0.412     0.170
+            learned-nosyn  0.780  0.056  5.033  4.730  0.095     0.076
+            logistic       0.690  0.048  2.613  2.465  0.089     0.085
+            magnitude      0.692  0.052  2.383  2.242  0.070     0.083
+            rate*mag       0.699  0.046  2.878  2.722  0.082     0.078
+            synthetic      0.751  0.055  3.429  3.212  0.040     0.082
+remove-20   magnitude      0.692  0.027  0.761  0.723  0.512     0.073
+
+TEST 2 OVERALL: ONE DETECTOR {'mlp': True, 'lgbm': False}

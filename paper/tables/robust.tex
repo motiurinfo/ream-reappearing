@@ -1,0 +1,19 @@
+\begin{tabular}{lr@{\hskip 10pt}rrrr@{\hskip 10pt}rrrr}
+\toprule
+& & \multicolumn{4}{c}{LightGBM} & \multicolumn{4}{c}{Neural network}\\
+ Features used & No. & Rerun & Jitter & Chance & Above & Rerun & Jitter & Chance & Above \\
+\midrule
+\multicolumn{10}{l}{\textit{Differences between environments} (seeds 500--504)} \\
+All features & 90 & 44.5 & 80.4 & 28.3 & 0.23 & 37.5 & 84.1 & 20.5 & 0.21 \\
+Use differs by at most 20 points & 82 & 48.7 & 81.0 & 31.6 & 0.25 & 40.1 & 85.2 & 23.0 & 0.22 \\
+Use differs by at most 5 points & 54 & 71.6 & 92.0 & 63.2 & 0.23 & 62.1 & 90.7 & 53.6 & 0.18 \\
+Emulator counts aligned & 90 & 47.9 & 77.8 & -- & -- & 35.2 & 81.1 & -- & -- \\
+Both: 20 points and aligned & 82 & 52.5 & 80.0 & -- & -- & 40.6 & 82.5 & -- & -- \\
+\midrule
+\multicolumn{10}{l}{\textit{Correlated features} (seeds 600--609)} \\
+All features & 90 & 43.9 & 80.3 & 28.2 & 0.22 & 37.0 & 84.5 & 20.0 & 0.21 \\
+Pearson $|r|<0.80$ & 75 & 45.0 & 81.0 & 30.2 & 0.21 & 39.3 & 85.8 & 21.8 & 0.22 \\
+Same number removed at random & 75 & 44.8 & 80.2 & 29.1 & 0.22 & 38.4 & 84.5 & 21.8 & 0.21 \\
+Spearman $|\rho|<0.80$ & 59 & 56.4 & 83.7 & 41.8 & 0.25 & 45.7 & 87.1 & 31.2 & 0.21 \\
+\bottomrule
+\end{tabular}

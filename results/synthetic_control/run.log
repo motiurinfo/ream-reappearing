@@ -1,0 +1,21 @@
+lgbm 400 9s
+lgbm 401 10s
+lgbm 402 10s
+lgbm 403 10s
+lgbm 404 10s
+lgbm 405 10s
+lgbm 406 10s
+lgbm 407 10s
+lgbm 408 10s
+lgbm 409 9s
+mlp 400 6s
+mlp 401 5s
+mlp 402 5s
+mlp 403 5s
+mlp 404 5s
+mlp 405 4s
+mlp 406 5s
+mlp 407 5s
+mlp 408 5s
+mlp 409 6s
+exit 0

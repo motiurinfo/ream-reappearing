@@ -1,0 +1,26 @@
+\begin{tabular}{llrrrrr}
+\toprule
+Detector & Selection score & Error & \makecell[r]{Error,\\explained apps} & \makecell[r]{Reappearing\\features / app} & \makecell[r]{Apps with\\none (\%)} & \makecell[r]{Error, active\\features} \\
+\midrule
+LightGBM & Proposed & 8.3 & 8.7 & 2.02 & 4.6 & 7.4 \\
+ & Logistic regression & 9.5 & 11.9 & 0.74 & 19.7 & 17.3 \\
+ & Rate $\times$ size & 8.0 & 45.8 & 0.45 & 54.8 & 46.7 \\
+ & Feature rate & 0.2 & 15.9 & 0.02 & 98.1 & 11.1 \\
+ & Synthetic stability & 4.7 & 100.0 & 0.00 & 95.3 & 100.0 \\
+ & Attribution size & 4.7 & 100.0 & 0.00 & 95.3 & 100.0 \\
+\midrule
+Neural network & Proposed & 8.5 & 10.0 & 1.41 & 15.4 & 9.8 \\
+ & Logistic regression & 8.8 & 16.5 & 0.58 & 44.3 & 14.8 \\
+ & Rate $\times$ size & 8.9 & 17.7 & 0.56 & 46.8 & 14.9 \\
+ & Feature rate & 3.6 & 16.9 & 0.22 & 76.5 & 15.2 \\
+ & Synthetic stability & 8.8 & 43.2 & 0.19 & 79.0 & 45.1 \\
+ & Attribution size & 8.8 & 44.2 & 0.19 & 79.4 & 46.3 \\
+\midrule
+Random forest & Proposed & 8.3 & 8.3 & 3.13 & 0.9 & 7.4 \\
+ & Logistic regression & 9.1 & 9.8 & 1.47 & 6.7 & 14.2 \\
+ & Rate $\times$ size & 8.6 & 15.9 & 1.05 & 28.3 & 19.6 \\
+ & Feature rate & 8.4 & 8.5 & 0.98 & 0.6 & 12.3 \\
+ & Synthetic stability & 7.5 & 62.0 & 0.05 & 87.9 & 61.3 \\
+ & Attribution size & 8.6 & 59.7 & 0.06 & 85.7 & 58.9 \\
+\bottomrule
+\end{tabular}

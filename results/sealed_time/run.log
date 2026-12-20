@@ -1,0 +1,22 @@
+sealed train 18294 stream 2343 features 90 {2014.0: 1332, 2015.0: 151, 2016.0: 250, 2017.0: 157, 2018.0: 282, 2019.0: 86, 2020.0: 85}
+lgbm 300 4s
+lgbm 301 4s
+lgbm 302 4s
+lgbm 303 4s
+lgbm 304 4s
+lgbm 305 4s
+lgbm 306 4s
+lgbm 307 4s
+lgbm 308 4s
+lgbm 309 4s
+mlp 300 4s
+mlp 301 4s
+mlp 302 3s
+mlp 303 3s
+mlp 304 3s
+mlp 305 4s
+mlp 306 4s
+mlp 307 3s
+mlp 308 4s
+mlp 309 4s
+exit 0

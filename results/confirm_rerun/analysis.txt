@@ -1,0 +1,86 @@
+
+=== krono MAIN ===
+ {'C1': True, 'C2': True, 'C3': True, 'C4': True} PASS
+{'seeds': 10, 'risk': np.float64(0.082), 'risk_max': np.float64(0.087), 'comparator': 'rate*mag', 'ratio': np.float64(7.559), 'wins': 10, 'good': np.float64(2.116), 'empty': np.float64(0.028), 'act_risk': np.float64(0.077), 'risk_correct': np.float64(0.072), 'risk_nonempty': np.float64(0.085)}
+{'accA': 0.906, 'accB': 0.875, 'flip': 0.117, 'replic': 0.446, 'replic_active': 0.368, 'synreplic': 0.807}
+                             auc   risk   size   good  empty  act_risk  act_good
+calib       score                                                               
+jitter-0.3  magnitude      0.590  0.484  4.368  2.263  0.001     0.554     1.296
+jitter-1.0  magnitude      0.590  0.220  0.637  0.319  0.577     0.513     0.286
+marginal-20 magnitude      0.590  0.271  0.830  0.422  0.470     0.507     0.366
+real        feat-rate      0.782  0.011  0.097  0.086  0.906     0.077     0.085
+            learned        0.909  0.082  2.280  2.100  0.029     0.075     0.840
+            learned-nosyn  0.909  0.082  2.299  2.116  0.028     0.077     0.850
+            logistic       0.788  0.094  0.889  0.781  0.207     0.183     0.181
+            magnitude      0.590  0.056  0.056  0.001  0.944     0.993     0.001
+            rate*mag       0.778  0.082  0.369  0.280  0.674     0.694     0.105
+            synthetic      0.617  0.056  0.056  0.001  0.944     0.993     0.001
+remove-20   magnitude      0.590  0.265  0.822  0.422  0.474     0.504     0.364
+per seed
+  seed  risk  size  good  empty  act_risk
+  100 0.087 1.943 1.765  0.052     0.083
+  101 0.077 2.576 2.386  0.007     0.077
+  102 0.083 2.011 1.855  0.022     0.078
+  103 0.076 2.335 2.163  0.023     0.071
+  104 0.076 2.688 2.488  0.026     0.063
+  105 0.087 2.202 2.020  0.021     0.069
+  106 0.087 2.497 2.284  0.006     0.081
+  107 0.075 2.753 2.542  0.014     0.092
+  108 0.086 2.436 2.236  0.015     0.076
+  109 0.085 1.547 1.419  0.095     0.078
+
+=== cccs MAIN ===
+ {'C1': True, 'C2': False, 'C3': True, 'C4': True} FAIL
+{'seeds': 10, 'risk': np.float64(0.078), 'risk_max': np.float64(0.119), 'comparator': 'synthetic', 'ratio': np.float64(1.354), 'wins': 7, 'good': np.float64(5.403), 'empty': np.float64(0.005), 'act_risk': np.float64(0.102), 'risk_correct': np.float64(0.083), 'risk_nonempty': np.float64(0.078)}
+{'accA': 0.472, 'accB': 0.477, 'flip': 0.187, 'replic': 0.828, 'replic_active': 0.785, 'synreplic': 0.895}
+                             auc   risk   size   good  empty  act_risk  act_good
+calib       score                                                               
+jitter-0.3  magnitude      0.680  0.127  7.660  6.589  0.004     0.173     3.825
+jitter-1.0  magnitude      0.680  0.051  1.667  1.538  0.241     0.107     1.074
+marginal-20 magnitude      0.680  0.034  0.910  0.840  0.441     0.094     0.649
+real        feat-rate      0.585  0.073  1.160  1.042  0.260     0.157     0.446
+            learned        0.796  0.078  6.503  5.969  0.005     0.100     3.016
+            learned-nosyn  0.770  0.078  5.882  5.403  0.005     0.102     2.702
+            logistic       0.694  0.076  3.880  3.566  0.005     0.111     1.997
+            magnitude      0.680  0.079  3.666  3.314  0.083     0.120     2.189
+            rate*mag       0.691  0.076  4.138  3.801  0.010     0.108     2.190
+            synthetic      0.756  0.067  4.321  3.990  0.071     0.106     2.222
+remove-20   magnitude      0.680  0.033  0.857  0.796  0.475     0.097     0.602
+per seed
+  seed  risk  size  good  empty  act_risk
+  100 0.119 9.022 7.947  0.000     0.141
+  101 0.066 4.878 4.528  0.000     0.060
+  102 0.101 8.239 7.414  0.000     0.112
+  103 0.054 5.338 5.058  0.000     0.071
+  104 0.039 4.486 4.340  0.012     0.039
+  105 0.053 3.652 3.531  0.007     0.044
+  106 0.072 7.793 7.256  0.000     0.137
+  107 0.105 4.092 3.597  0.022     0.130
+  108 0.100 5.108 4.574  0.002     0.215
+  109 0.070 6.213 5.787  0.006     0.069
+
+H1 VERDICT: PARTIAL {'krono': True, 'cccs': False}
+
+               mean    min    max  misleads
+calib                                     
+jitter-0.3   0.484  0.443  0.522      True
+jitter-1.0   0.220  0.180  0.271      True
+marginal-20  0.271  0.224  0.334      True
+remove-20    0.265  0.213  0.321      True
+H2 VERDICT: SUPPORTED
+
+=== SECONDARY (cannot change a verdict) ===
+cccs main alpha 0.2 {'seeds': 10, 'risk': np.float64(0.153), 'risk_max': np.float64(0.185), 'comparator': 'rate*mag', 'ratio': np.float64(1.065), 'wins': 8, 'good': np.float64(7.999), 'empty': np.float64(0.0), 'act_risk': np.float64(0.194), 'risk_correct': np.float64(0.157), 'risk_nonempty': np.float64(0.153)}
+cccs no-smsreg alpha 0.1 {'seeds': 10, 'risk': np.float64(0.069), 'risk_max': np.float64(0.099), 'comparator': 'rate*mag', 'ratio': np.float64(1.59), 'wins': 10, 'good': np.float64(4.965), 'empty': np.float64(0.017), 'act_risk': np.float64(0.088), 'risk_correct': np.float64(0.068), 'risk_nonempty': np.float64(0.07)}
+cccs no-smsreg alpha 0.2 {'seeds': 10, 'risk': np.float64(0.158), 'risk_max': np.float64(0.215), 'comparator': 'rate*mag', 'ratio': np.float64(1.154), 'wins': 8, 'good': np.float64(7.83), 'empty': np.float64(0.0), 'act_risk': np.float64(0.191), 'risk_correct': np.float64(0.165), 'risk_nonempty': np.float64(0.158)}
+cccs random alpha 0.1 {'seeds': 10, 'risk': np.float64(0.074), 'risk_max': np.float64(0.078), 'comparator': 'rate*mag', 'ratio': np.float64(1.458), 'wins': 10, 'good': np.float64(7.539), 'empty': np.float64(0.0), 'act_risk': np.float64(0.078), 'risk_correct': np.float64(0.066), 'risk_nonempty': np.float64(0.074)}
+cccs random alpha 0.2 {'seeds': 10, 'risk': np.float64(0.153), 'risk_max': np.float64(0.163), 'comparator': 'rate*mag', 'ratio': np.float64(1.0), 'wins': 1, 'good': np.float64(8.468), 'empty': np.float64(0.0), 'act_risk': np.float64(0.183), 'risk_correct': np.float64(0.147), 'risk_nonempty': np.float64(0.153)}
+cccs swapped alpha 0.1 {'seeds': 10, 'risk': np.float64(0.069), 'risk_max': np.float64(0.101), 'comparator': 'synthetic', 'ratio': np.float64(0.932), 'wins': 3, 'good': np.float64(5.276), 'empty': np.float64(0.005), 'act_risk': np.float64(0.088), 'risk_correct': np.float64(0.068), 'risk_nonempty': np.float64(0.069)}
+cccs swapped alpha 0.2 {'seeds': 10, 'risk': np.float64(0.15), 'risk_max': np.float64(0.188), 'comparator': 'synthetic', 'ratio': np.float64(0.987), 'wins': 3, 'good': np.float64(8.082), 'empty': np.float64(0.0), 'act_risk': np.float64(0.178), 'risk_correct': np.float64(0.147), 'risk_nonempty': np.float64(0.15)}
+krono main alpha 0.2 {'seeds': 10, 'risk': np.float64(0.159), 'risk_max': np.float64(0.168), 'comparator': 'feat-rate', 'ratio': np.float64(2.849), 'wins': 10, 'good': np.float64(3.314), 'empty': np.float64(0.003), 'act_risk': np.float64(0.19), 'risk_correct': np.float64(0.147), 'risk_nonempty': np.float64(0.159)}
+krono no-total alpha 0.1 {'seeds': 10, 'risk': np.float64(0.083), 'risk_max': np.float64(0.09), 'comparator': 'rate*mag', 'ratio': np.float64(7.566), 'wins': 10, 'good': np.float64(2.119), 'empty': np.float64(0.029), 'act_risk': np.float64(0.077), 'risk_correct': np.float64(0.073), 'risk_nonempty': np.float64(0.086)}
+krono no-total alpha 0.2 {'seeds': 10, 'risk': np.float64(0.161), 'risk_max': np.float64(0.172), 'comparator': 'feat-rate', 'ratio': np.float64(2.825), 'wins': 10, 'good': np.float64(3.325), 'empty': np.float64(0.003), 'act_risk': np.float64(0.193), 'risk_correct': np.float64(0.149), 'risk_nonempty': np.float64(0.161)}
+krono random alpha 0.1 {'seeds': 10, 'risk': np.float64(0.083), 'risk_max': np.float64(0.089), 'comparator': 'rate*mag', 'ratio': np.float64(7.639), 'wins': 10, 'good': np.float64(2.165), 'empty': np.float64(0.036), 'act_risk': np.float64(0.082), 'risk_correct': np.float64(0.073), 'risk_nonempty': np.float64(0.086)}
+krono random alpha 0.2 {'seeds': 10, 'risk': np.float64(0.162), 'risk_max': np.float64(0.176), 'comparator': 'feat-rate', 'ratio': np.float64(2.386), 'wins': 10, 'good': np.float64(3.284), 'empty': np.float64(0.001), 'act_risk': np.float64(0.187), 'risk_correct': np.float64(0.15), 'risk_nonempty': np.float64(0.162)}
+krono swapped alpha 0.1 {'seeds': 10, 'risk': np.float64(0.084), 'risk_max': np.float64(0.09), 'comparator': 'rate*mag', 'ratio': np.float64(2.514), 'wins': 10, 'good': np.float64(2.362), 'empty': np.float64(0.05), 'act_risk': np.float64(0.117), 'risk_correct': np.float64(0.073), 'risk_nonempty': np.float64(0.089)}
+krono swapped alpha 0.2 {'seeds': 10, 'risk': np.float64(0.167), 'risk_max': np.float64(0.176), 'comparator': 'rate*mag', 'ratio': np.float64(1.896), 'wins': 10, 'good': np.float64(3.246), 'empty': np.float64(0.012), 'act_risk': np.float64(0.214), 'risk_correct': np.float64(0.148), 'risk_nonempty': np.float64(0.169)}

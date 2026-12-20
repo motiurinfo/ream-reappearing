@@ -1,0 +1,10 @@
+\begin{tabular}{lrrr@{\hskip 12pt}rrr}
+\toprule
+& \multicolumn{3}{c}{Explained run} & \multicolumn{3}{c}{Rerun}\\
+ Kept features compared with & LGB & NN & RF & LGB & NN & RF \\
+\midrule
+$n$ random features outside the top 10 & 7.20$\times$ & 4.98$\times$ & 7.51$\times$ & 6.70$\times$ & 4.12$\times$ & 7.54$\times$ \\
+$n$ largest by attribution & 0.48$\times$ & 0.70$\times$ & 0.78$\times$ & 1.06$\times$ & 1.16$\times$ & 1.14$\times$ \\
+$n$ strongest dropped features & 0.55$\times$ & 0.86$\times$ & 1.02$\times$ & 2.05$\times$ & 1.74$\times$ & 2.73$\times$ \\
+\bottomrule
+\end{tabular}

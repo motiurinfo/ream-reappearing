@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "REAM: Reappearing Explanations for Android Malware"
+type: software
+authors:
+  - given-names: Sheikh Shah Mohammad Motiur
+    family-names: Rahman
+  - given-names: Takia
+    family-names: Islam
+license: MIT
+keywords:
+  - Android malware
+  - explainable machine learning
+  - explanation stability
+  - dynamic analysis
+preferred-citation:
+  type: article
+  title: "Will This Explanation Survive a Second Run? Calibrating and Training Android Malware Explanations on Real Re-executions"
+  authors:
+    - given-names: Sheikh Shah Mohammad Motiur
+      family-names: Rahman
+    - given-names: Takia
+      family-names: Islam
+  year: 2026
+  notes: "Manuscript"

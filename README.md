@@ -1,0 +1,151 @@
+# REAM: Reappearing Explanations for Android Malware
+
+REAM tests whether the features that explain a malware verdict reappear when the same app
+is executed again, and offers two ways to make them reappear more often. This repository
+holds the code, results and paper source for:
+
+> S. S. M. M. Rahman and T. Islam, *"Will This Explanation Survive a Second Run? Calibrating
+> and Training Android Malware Explanations on Real Re-executions."* Manuscript, 2026.
+
+Detectors of Android malware can name the features behind a verdict, and analysts act on
+them. The paper measures how often those features are still named in a second execution,
+and uses apps that were executed twice to make explanations more dependable.
+
+## Main results
+
+Each KronoDroid app was run once on a real phone and once on an emulator (62,765 pairs). A
+feature *reappears* if it is in the top 10 of both runs with the same sign.
+
+| | LightGBM | Neural network |
+|---|---|---|
+| Apps whose verdict changes in the second run | 12% | 15% |
+| Top-10 features that reappear in the second run | 45% | 36% |
+| The same, estimated with mild synthetic noise | 81% | 84% |
+
+- **Filtering the explanation.** A filter calibrated on real second runs reports only
+  features that are likely to reappear, or none. On held-out apps of the same period, the
+  average share that fails to reappear stays below the 10% target. About 500 apps executed
+  twice are enough for this. New apps need only one run.
+- **Training the detector.** A network trained so that its explanations agree across the
+  two runs raises agreement above chance from 0.23 to 0.39 on apps not opened before. It
+  costs 1.3 points of accuracy against LightGBM, and its top features influence the output
+  less.
+
+**Limits**
+- The two runs differ in environment, so exact repeats may vary less.
+- For newer apps (2014-2020) the average error stays low mainly because over a third of
+  them receive no explanation.
+- On the second dataset (CCCS) the filter was not consistently better than simple scores.
+- A feature that reappears is not thereby correct or causal.
+
+## Structure
+
+```
+experiments/            # one folder per test; DECISION_RULE.md holds its criteria
+  confirm_rerun/        #   filter, LightGBM; also the shared data loading and splits
+  followup_rerun/       #   neural network and random forest; influence of the features
+  synthetic_control/    #   real second runs against synthetic noise
+  correlated/           #   check with correlated features removed
+  breakdown/            #   descriptive: chance level, features, environments
+  sealed_time/          #   newer apps, 2014-2020
+  guarantee/            #   error among explained apps; number of pairs needed
+  stable_detector/      #   detector trained for repeatable explanations
+  pilot_rerun/ dev_v2/  #   development on pilot apps only
+  gate1/                #   earlier tests that led to this study (Appendix A)
+results/                # saved output of every test; FINAL_TEST_RESULT.md
+paper/                  # LaTeX source of the paper (Overleaf-ready); builds its tables and figures, checks its numbers
+data/                   # datasets go here (not included)
+```
+
+## Setup
+
+```bash
+pip install -r requirements.txt
+```
+
+Used with Python 3.13, NumPy 2.2, pandas 2.3, SciPy 1.16, scikit-learn 1.7, LightGBM 4.6 and
+PyTorch 2.9 on a CPU. PyTorch is needed only for `stable_detector/`.
+
+The datasets are third-party and not included. Obtain them from their providers and put
+these files together in `data/`:
+
+- **KronoDroid:** `kronodroid-2021-real-v1.parquet` and `kronodroid-2021-emu-v1.parquet`
+- **CCCS-CIC-AndMal-2020 (dynamic):** the `*_before_reboot_Cat.csv` and
+  `*_after_reboot_Cat.csv` files, needed only for `cccs` runs
+
+Then set `KRONO_DIR` to that folder, or to wherever you keep the files. The experiments need
+it; without it they look in `../maldroid_cccs_kronodroid`.
+
+```bash
+export KRONO_DIR=data                   # PowerShell: $env:KRONO_DIR = "data"
+```
+
+`gate1/` also uses CICMalDroid-2020: put its three feature files
+(`feature_vectors_*.csv`) in `data/`.
+
+## Check the saved results
+
+No dataset is needed. Run everything from the repository root.
+
+```bash
+python paper/check_numbers.py        # figures quoted in the paper against results/
+python paper/build.py                # rebuilds the tables and figures in paper/
+
+python experiments/confirm_rerun/analyse_confirm.py results/confirm_rerun
+python experiments/followup_rerun/analyse_followup.py results/followup_rerun
+python experiments/synthetic_control/analyse_control.py results/synthetic_control
+python experiments/correlated/analyse.py results/correlated
+python experiments/sealed_time/analyse_sealed.py results/sealed_time
+python experiments/guarantee/analyse.py results/guarantee/confirm
+python experiments/stable_detector/analyse_confirm.py results/stable_detector/confirm
+```
+
+## Run the experiments again
+
+The last argument is the output folder. Use a new one, because an existing file of the same
+name is overwritten. The two numbers are the first seed and how many seeds to run.
+
+```bash
+# Quick trial on pilot apps, one seed
+python experiments/confirm_rerun/run_confirm.py pilot krono main 0 1 out/trial
+
+# The tests in the paper
+python experiments/confirm_rerun/run_confirm.py confirm krono main,random,swapped,no-total 100 10 out/confirm
+python experiments/confirm_rerun/run_confirm.py confirm cccs main,random,swapped,no-smsreg 100 10 out/confirm
+python experiments/followup_rerun/run_followup.py confirm krono lgbm,mlp 200 10 out/followup
+python experiments/followup_rerun/run_followup.py confirm cccs lgbm,mlp 200 10 out/followup
+python experiments/sealed_time/run_sealed.py sealed lgbm,mlp 300 10 out/sealed
+python experiments/synthetic_control/run_control.py confirm lgbm,mlp 400 10 out/control
+python experiments/correlated/run.py 600 10 confirm out/correlated
+python experiments/guarantee/run.py sealed 700 10 out/guarantee
+python experiments/stable_detector/confirm.py sealed 800 10 out/detector
+```
+
+The random forest was run with five seeds: `rf 200 5`, `rf 300 5` and `rf 400 5` in the
+follow-up, newer-apps and synthetic-noise tests.
+
+## How the tests were run
+
+- The criteria of each test were written before it was run on held-out apps. They were not
+  registered publicly. Missed criteria are reported in the paper.
+- Apps were divided by file hash into pilot, confirmation and sealed sets. The sealed sets
+  were used once. Running them again reproduces our results but is not a new test.
+- 2,030 apps are still unused and reserved for a study with exact repeats. They are listed
+  in `experiments/guarantee/reserved_for_repeat_runs.csv`. Please do not use them for
+  development.
+- The files listed in `experiments/stable_detector/confirm_hashes.txt` were fixed before the
+  final test. Please do not edit them. To check them, run
+  `sha256sum -c experiments/stable_detector/confirm_hashes.txt`.
+- In `results/breakdown/rows.parquet`, the system-call counts `va` and `vb` are replaced by
+  codes, so that no dataset values are redistributed: 0 means not called, and equal codes mean
+  equal counts. All reported figures are unaffected. `experiments/breakdown/collect.py`
+  recreates the file with the original counts.
+
+## License
+Code is released under the MIT License (see `LICENSE`). The datasets
+(CICMalDroid-2020, CCCS-CIC-AndMal-2020, KronoDroid) are third-party; obtain them from
+their original providers under their own terms. No original dataset files are included here.
+
+## Citation
+
+If you use this material, please cite the paper (see `CITATION.cff`) and the source datasets.

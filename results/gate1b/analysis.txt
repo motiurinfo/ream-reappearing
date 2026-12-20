@@ -1,0 +1,94 @@
+
+== matched on prob
+KronoDroid   testable 16/24  equivalent 4  mean|gap| output 0.084 count 0.093 (n=12) share 0.061 (n=10)  holds=False
+CICMalDroid  testable 34/36  equivalent 15  mean|gap| output 0.028 count 0.102 (n=4) share 0.064 (n=7)  holds=False
+CCCS         testable 2/12  equivalent 1  mean|gap| output 0.047 count 0.181 (n=5) share 0.154 (n=4)  holds=False
+GATE 1b: REJECTED []
+   dataset          A         B       op  target    gap   lo90   hi90 equivalent
+krono_real K1_Syscall   K2_Perm     swap    0.05 -0.000 -0.029  0.029       True
+krono_real K1_Syscall   K2_Perm     swap    0.10 -0.015 -0.042  0.013       True
+krono_real K1_Syscall   K2_Perm   remove    0.05 -0.013 -0.033  0.007       True
+krono_real K1_Syscall   K2_Perm   remove    0.10 -0.043 -0.074 -0.011      False
+krono_real K1_Syscall   K2_Perm      add    0.03  0.010 -0.018  0.038       True
+krono_real K1_Syscall   K2_Perm      add    0.05  0.014 -0.040  0.069      False
+krono_real K1_Syscall   K2_Perm      add    0.10  0.090  0.040  0.140      False
+krono_real K1_Syscall   K2_Perm marginal    0.03 -0.056 -0.079 -0.033      False
+krono_real K1_Syscall   K2_Perm marginal    0.05 -0.078 -0.092 -0.064      False
+krono_real K1_Syscall   K2_Perm marginal    0.10 -0.076 -0.109 -0.043      False
+ krono_emu K1_Syscall   K2_Perm   remove    0.10 -0.169 -0.193 -0.145      False
+ krono_emu K1_Syscall   K2_Perm      add    0.05 -0.160 -0.199 -0.121      False
+ krono_emu K1_Syscall   K2_Perm      add    0.10 -0.194 -0.242 -0.147      False
+ krono_emu K1_Syscall   K2_Perm marginal    0.03 -0.105 -0.126 -0.084      False
+ krono_emu K1_Syscall   K2_Perm marginal    0.05 -0.148 -0.168 -0.128      False
+ krono_emu K1_Syscall   K2_Perm marginal    0.10 -0.175 -0.194 -0.157      False
+  maldroid         M1        M2     swap    0.03  0.032  0.006  0.058      False
+  maldroid         M1        M2     swap    0.05  0.027 -0.008  0.063      False
+  maldroid         M1        M2     swap    0.10  0.027  0.008  0.045       True
+  maldroid         M1        M2   remove    0.03  0.036  0.009  0.063      False
+  maldroid         M1        M2   remove    0.05  0.025 -0.002  0.053      False
+  maldroid         M1        M2   remove    0.10  0.017 -0.011  0.046       True
+  maldroid         M1        M2      add    0.03  0.003 -0.037  0.043       True
+  maldroid         M1        M2      add    0.05 -0.030 -0.069  0.009      False
+  maldroid         M1        M2 marginal    0.03  0.029 -0.005  0.063      False
+  maldroid         M1        M2 marginal    0.05  0.033  0.007  0.060      False
+  maldroid         M1        M2 marginal    0.10  0.028  0.008  0.047       True
+  maldroid         M1        M3     swap    0.03  0.001 -0.025  0.026       True
+  maldroid         M1        M3     swap    0.05 -0.006 -0.037  0.025       True
+  maldroid         M1        M3     swap    0.10 -0.022 -0.043 -0.002       True
+  maldroid         M1        M3   remove    0.03 -0.002 -0.022  0.019       True
+  maldroid         M1        M3   remove    0.05 -0.022 -0.038 -0.006       True
+  maldroid         M1        M3   remove    0.10 -0.016 -0.028 -0.005       True
+  maldroid         M1        M3      add    0.03  0.043 -0.008  0.094      False
+  maldroid         M1        M3      add    0.05  0.009 -0.028  0.046       True
+  maldroid         M1        M3 marginal    0.03  0.052  0.020  0.085      False
+  maldroid         M1        M3 marginal    0.05  0.055  0.037  0.073      False
+  maldroid         M1        M3 marginal    0.10  0.046  0.025  0.066      False
+  maldroid         M2        M3     swap    0.03 -0.031 -0.042 -0.021       True
+  maldroid         M2        M3     swap    0.05 -0.033 -0.064 -0.002      False
+  maldroid         M2        M3     swap    0.10 -0.049 -0.077 -0.021      False
+  maldroid         M2        M3   remove    0.03 -0.037 -0.057 -0.018      False
+  maldroid         M2        M3   remove    0.05 -0.047 -0.066 -0.028      False
+  maldroid         M2        M3   remove    0.10 -0.034 -0.053 -0.015      False
+  maldroid         M2        M3      add    0.03  0.040 -0.004  0.084      False
+  maldroid         M2        M3      add    0.05  0.039 -0.002  0.079      False
+  maldroid         M2        M3      add    0.10  0.030  0.002  0.059      False
+  maldroid         M2        M3 marginal    0.03  0.023 -0.001  0.047       True
+  maldroid         M2        M3 marginal    0.05  0.022 -0.004  0.047       True
+  maldroid         M2        M3 marginal    0.10  0.018 -0.008  0.044       True
+      cccs     D1_API D2_Memory      add    0.10 -0.091 -0.135 -0.048      False
+      cccs     D1_API D2_Memory marginal    0.10  0.003 -0.020  0.025       True
+
+== matched on logodds
+KronoDroid   testable 9/24  equivalent 3  mean|gap| output 0.059 count 0.093 (n=12) share 0.061 (n=10)  holds=False
+CICMalDroid  testable 20/36  equivalent 20  mean|gap| output 0.008 count 0.102 (n=4) share 0.064 (n=7)  holds=True
+CCCS         testable 0/12  equivalent 0  mean|gap| output nan count 0.181 (n=5) share 0.154 (n=4)  holds=False
+   dataset          A       B       op  target    gap   lo90   hi90 equivalent
+krono_real K1_Syscall K2_Perm   remove    1.00 -0.038 -0.054 -0.022      False
+krono_real K1_Syscall K2_Perm      add    1.00 -0.043 -0.065 -0.021      False
+krono_real K1_Syscall K2_Perm marginal    0.25 -0.021 -0.029 -0.013       True
+krono_real K1_Syscall K2_Perm marginal    0.50 -0.039 -0.047 -0.030       True
+krono_real K1_Syscall K2_Perm marginal    1.00 -0.059 -0.083 -0.035      False
+ krono_emu K1_Syscall K2_Perm      add    1.00 -0.108 -0.125 -0.092      False
+ krono_emu K1_Syscall K2_Perm marginal    0.25 -0.040 -0.047 -0.034       True
+ krono_emu K1_Syscall K2_Perm marginal    0.50 -0.069 -0.078 -0.059      False
+ krono_emu K1_Syscall K2_Perm marginal    1.00 -0.110 -0.122 -0.098      False
+  maldroid         M1      M2   remove    1.00  0.006 -0.004  0.016       True
+  maldroid         M1      M2      add    0.25  0.005 -0.001  0.011       True
+  maldroid         M1      M2      add    0.50  0.013  0.007  0.018       True
+  maldroid         M1      M2      add    1.00  0.010 -0.005  0.025       True
+  maldroid         M1      M2 marginal    0.50  0.005 -0.004  0.013       True
+  maldroid         M1      M2 marginal    1.00  0.007 -0.001  0.015       True
+  maldroid         M1      M3   remove    1.00  0.006 -0.005  0.017       True
+  maldroid         M1      M3      add    0.25  0.007  0.002  0.012       True
+  maldroid         M1      M3      add    0.50  0.018  0.013  0.023       True
+  maldroid         M1      M3      add    1.00  0.019  0.007  0.031       True
+  maldroid         M1      M3 marginal    0.50  0.013  0.007  0.019       True
+  maldroid         M1      M3 marginal    1.00  0.016  0.007  0.025       True
+  maldroid         M2      M3     swap    1.00 -0.001 -0.009  0.008       True
+  maldroid         M2      M3   remove    1.00 -0.000 -0.006  0.005       True
+  maldroid         M2      M3      add    0.25  0.002 -0.002  0.006       True
+  maldroid         M2      M3      add    0.50  0.006 -0.001  0.012       True
+  maldroid         M2      M3      add    1.00  0.009 -0.003  0.022       True
+  maldroid         M2      M3 marginal    0.25 -0.001 -0.007  0.006       True
+  maldroid         M2      M3 marginal    0.50  0.008  0.001  0.015       True
+  maldroid         M2      M3 marginal    1.00  0.009  0.001  0.018       True

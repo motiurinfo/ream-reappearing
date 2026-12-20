@@ -1,0 +1,82 @@
+   dataset          A              B  k  control  legacy  matched_A  matched_tie  matched_B  reseed  reversal_matched  reversal_legacy          verdict
+krono_real K1_Syscall        K2_Perm 10    False       1          9            5         14      -1              True             True         REVERSAL
+krono_real K1_Syscall        K2_Perm  5    False       1         11            6         11      -1              True             True         REVERSAL
+krono_real K1_Syscall K1_Syscall_bin 10     True       1         21            0          7      -1              True             True         REVERSAL
+krono_real K1_Syscall K1_Syscall_bin  5     True       1         12            9          7      -1              True             True         REVERSAL
+krono_real    K2_Perm K1_Syscall_bin 10     True       1         25            3          0       1             False            False         VANISHES
+krono_real    K2_Perm K1_Syscall_bin  5     True       0         15            9          4       0              True            False         REVERSAL
+ krono_emu K1_Syscall        K2_Perm 10    False       1         12            3         13      -1              True             True         REVERSAL
+ krono_emu K1_Syscall        K2_Perm  5    False       1         15            1         12      -1              True             True         REVERSAL
+ krono_emu K1_Syscall K1_Syscall_bin 10     True       1         21            0          7      -1              True             True         REVERSAL
+ krono_emu K1_Syscall K1_Syscall_bin  5     True       1         21            1          6      -1              True             True         REVERSAL
+ krono_emu    K2_Perm K1_Syscall_bin 10     True       1         18            5          5       1              True             True         REVERSAL
+ krono_emu    K2_Perm K1_Syscall_bin  5     True       1         15            1         12       1              True             True         REVERSAL
+  maldroid         M1             M2 10    False      -1          0            9         19       0             False            False         VANISHES
+  maldroid         M1             M2  5    False       0          0            9         19      -1             False            False NO LEGACY EFFECT
+  maldroid         M1             M3 10    False       0          0            0         28       0             False            False NO LEGACY EFFECT
+  maldroid         M1             M3  5    False       0          0            0         28       0             False            False NO LEGACY EFFECT
+  maldroid         M1         M1_bin 10     True       1         14            8          6       0              True             True         REVERSAL
+  maldroid         M1         M1_bin  5     True       1         15           13          0       0             False            False         VANISHES
+  maldroid         M2             M3 10    False       0          0            1         27       0             False            False NO LEGACY EFFECT
+  maldroid         M2             M3  5    False       0          0            0         28       0             False            False NO LEGACY EFFECT
+  maldroid         M2         M1_bin 10     True       1         24            4          0       0             False            False         VANISHES
+  maldroid         M2         M1_bin  5     True       1         25            3          0       0             False            False         VANISHES
+  maldroid         M3         M1_bin 10     True       1         28            0          0       0             False            False           ROBUST
+  maldroid         M3         M1_bin  5     True       1         28            0          0       0             False            False           ROBUST
+      cccs     D1_API      D2_Memory 10    False       1         28            0          0       1             False            False           ROBUST
+      cccs     D1_API      D2_Memory  5    False       1         28            0          0       0             False            False           ROBUST
+      cccs     D1_API      D3_NetSys  5    False       1         26            2          0       0             False            False         VANISHES
+      cccs  D2_Memory      D3_NetSys  5    False       1         15            5          8       1              True             True         REVERSAL
+
+Families with a reversal: ['KronoDroid'] -> GATE 1 NOT PASSED
+Families with a reversal among type-agnostic conditions only: ['KronoDroid']
+
+ dataset        krono_real                                krono_emu                               maldroid                                       cccs
+A              K1_Syscall                       K2_Perm K1_Syscall                       K2_Perm       M1                 M2            M3    D1_API
+B                 K2_Perm K1_Syscall_bin K1_Syscall_bin    K2_Perm K1_Syscall_bin K1_Syscall_bin       M2    M3 M1_bin    M3 M1_bin M1_bin D2_Memory
+condition                                                                                                                                           
+legacy               0.90           0.99           0.69       0.92           0.99           0.83    -0.40 -0.25   1.00 -0.00   1.00   1.00      0.77
+swap|n1              0.27           0.62           0.36       0.81           0.78          -0.24    -0.44 -0.62   0.56 -0.32   0.75   0.83      0.88
+swap|n2              0.38           0.73           0.42       0.82           0.90           0.03    -0.52 -0.67   0.70 -0.32   0.88   0.91      0.92
+swap|n3              0.40           0.78           0.50       0.81           0.92           0.09    -0.57 -0.74   0.83 -0.34   0.94   0.97      0.95
+swap|n5              0.41           0.78           0.47       0.83           0.96           0.18    -0.62 -0.83   0.87 -0.41   0.97   0.98      0.94
+swap|f0.05          -0.20           0.73           0.75       0.01           0.88           0.79    -0.14 -0.73   0.82 -0.66   0.82   0.96      0.82
+swap|f0.1           -0.56           0.80           0.91      -0.71           0.94           0.96    -0.10 -0.81   0.91 -0.73   0.88   0.99      0.95
+swap|f0.2           -0.76           0.77           0.96      -0.90           0.94           0.99    -0.12 -0.85   0.92 -0.81   0.90   0.99      0.92
+remove|n1            0.13           0.28           0.11       0.61           0.48          -0.26    -0.42 -0.54  -0.20 -0.28   0.19   0.35      0.67
+remove|n2            0.24           0.53           0.27       0.49           0.67           0.07    -0.53 -0.61  -0.10 -0.19   0.39   0.49      0.80
+remove|n3            0.11           0.54           0.39       0.31           0.68           0.30    -0.53 -0.67  -0.01 -0.27   0.46   0.60      0.84
+remove|n5            0.01           0.61           0.54      -0.00           0.78           0.62    -0.60 -0.73   0.02 -0.30   0.51   0.67      0.88
+remove|f0.05        -0.27           0.43           0.60      -0.19           0.64           0.69    -0.12 -0.61   0.05 -0.52   0.13   0.55      0.63
+remove|f0.1         -0.59           0.57           0.84      -0.74           0.75           0.94    -0.05 -0.65   0.04 -0.60   0.06   0.64      0.81
+remove|f0.2         -0.77           0.61           0.93      -0.92           0.79           0.98    -0.05 -0.78   0.08 -0.74   0.08   0.75      0.90
+add|n1               0.35           0.86           0.39       0.83           0.91          -0.17    -0.50 -0.97   0.98 -0.95   0.96   1.00      0.87
+add|n2               0.54           0.86           0.41       0.93           0.95          -0.29    -0.42 -0.94   0.99 -0.91   0.98   1.00      0.87
+add|n3               0.62           0.92           0.48       0.96           0.95          -0.36    -0.46 -0.94   1.00 -0.89   0.99   1.00      0.86
+add|n5               0.69           0.94           0.52       0.99           0.99          -0.45    -0.44 -0.95   1.00 -0.91   1.00   1.00      0.63
+add|f0.05            0.05           0.90           0.73       0.36           0.96           0.71    -0.18 -0.97   1.00 -0.95   0.98   1.00      0.77
+add|f0.1            -0.22           0.93           0.92      -0.31           0.98           0.94    -0.08 -0.94   1.00 -0.94   0.99   1.00      0.86
+add|f0.2            -0.42           0.93           0.97      -0.67           0.99           0.98    -0.07 -0.95   1.00 -0.97   1.00   1.00      0.71
+marginal|n1         -0.66          -0.40           0.42      -0.70          -0.37           0.51    -0.83 -1.00  -0.32 -0.97   0.70   0.99      0.95
+marginal|n2         -0.76          -0.51           0.47      -0.68          -0.31           0.51    -0.83 -0.99  -0.37 -0.91   0.59   0.96      0.99
+marginal|n3         -0.72          -0.45           0.45      -0.70          -0.41           0.50    -0.77 -0.99  -0.22 -0.93   0.57   0.98      0.99
+marginal|n5         -0.77          -0.49           0.46      -0.73          -0.42           0.46    -0.82 -0.99  -0.31 -0.92   0.65   0.99      1.00
+marginal|f0.05      -0.80          -0.42           0.61      -0.90          -0.39           0.81    -0.68 -0.98  -0.37 -0.92   0.37   0.96      0.92
+marginal|f0.1       -0.89          -0.55           0.71      -0.95          -0.39           0.90    -0.71 -0.99  -0.26 -0.95   0.49   0.98      0.97
+marginal|f0.2       -0.93          -0.46           0.83      -0.98          -0.41           0.96    -0.78 -1.00  -0.15 -0.95   0.64   0.99      0.99
+reseed              -0.54          -0.31           0.33      -0.79          -0.48           0.60    -0.04  0.09  -0.12 -0.03  -0.05  -0.18      0.20
+
+    dataset          A              B  k     op   dp  stab_gap     lo     hi
+krono_real K1_Syscall        K2_Perm 10   swap 0.10    -0.015 -0.051  0.021
+krono_real K1_Syscall        K2_Perm 10 remove 0.05    -0.015 -0.052  0.022
+krono_real K1_Syscall        K2_Perm 10    add 0.02     0.025 -0.028  0.078
+krono_real K1_Syscall K1_Syscall_bin 10   swap 0.10    -0.068 -0.094 -0.042
+krono_real    K2_Perm K1_Syscall_bin 10   swap 0.10    -0.053 -0.078 -0.027
+krono_real    K2_Perm K1_Syscall_bin 10 remove 0.10    -0.015 -0.044  0.014
+ krono_emu    K2_Perm K1_Syscall_bin 10 remove 0.10     0.067  0.034  0.099
+ krono_emu    K2_Perm K1_Syscall_bin 10    add 0.05    -0.047 -0.081 -0.014
+ krono_emu    K2_Perm K1_Syscall_bin 10    add 0.10    -0.078 -0.126 -0.031
+  maldroid         M1             M2 10   swap 0.02     0.045  0.009  0.081
+  maldroid         M1             M3 10 remove 0.02    -0.007 -0.058  0.044
+  maldroid         M1         M1_bin 10 remove 0.05    -0.153 -0.186 -0.121
+      cccs     D1_API      D2_Memory 10 remove 0.10     0.077  0.041  0.114

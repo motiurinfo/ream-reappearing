@@ -1,0 +1,425 @@
+\begin{thebibliography}{43}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Article
+\bibitem[{Aggul(2026)}]{aggul}
+\bibinfo{author}{Aggul, B.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Reliability diagnostics for post-hoc explanations in
+  network intrusion detection: a {SHAP--LIME} agreement study}.
+\newblock \bibinfo{journal}{Frontiers in Big Data} \bibinfo{volume}{9},
+  \bibinfo{pages}{1934235}.
+\newblock \DOIprefix\doi{10.3389/fdata.2026.1934235}.
+%Type = Inproceedings
+\bibitem[{Alkhatib et~al.(2023)Alkhatib, Bostr{\"o}m, Ennadir and
+  Johansson}]{alkhatib}
+\bibinfo{author}{Alkhatib, A.}, \bibinfo{author}{Bostr{\"o}m, H.},
+  \bibinfo{author}{Ennadir, S.}, \bibinfo{author}{Johansson, U.},
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Approximating score-based explanation techniques
+  using conformal regression}, in: \bibinfo{booktitle}{Proceedings of the
+  Twelfth Symposium on Conformal and Probabilistic Prediction with
+  Applications}, pp. \bibinfo{pages}{450--469}.
+%Type = Inproceedings
+\bibitem[{Alvarez-Melis and Jaakkola(2018)}]{alvarez}
+\bibinfo{author}{Alvarez-Melis, D.}, \bibinfo{author}{Jaakkola, T.S.},
+  \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{On the robustness of interpretability methods}, in:
+  \bibinfo{booktitle}{Proceedings of the 2018 ICML Workshop on Human
+  Interpretability in Machine Learning (WHI 2018)},
+  \bibinfo{address}{Stockholm, Sweden}. pp. \bibinfo{pages}{66--71}.
+\newblock \DOIprefix\doi{10.48550/arXiv.1806.08049}. \bibinfo{note}{arXiv
+  preprint version}.
+%Type = Article
+\bibitem[{Angelopoulos et~al.(2025)Angelopoulos, Bates, Cand{\`e}s, Jordan and
+  Lei}]{ltt}
+\bibinfo{author}{Angelopoulos, A.N.}, \bibinfo{author}{Bates, S.},
+  \bibinfo{author}{Cand{\`e}s, E.J.}, \bibinfo{author}{Jordan, M.I.},
+  \bibinfo{author}{Lei, L.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Learn then test: Calibrating predictive algorithms to
+  achieve risk control}.
+\newblock \bibinfo{journal}{The Annals of Applied Statistics}
+  \bibinfo{volume}{19}, \bibinfo{pages}{1641--1662}.
+\newblock \DOIprefix\doi{10.1214/24-AOAS1998}.
+%Type = Inproceedings
+\bibitem[{Angelopoulos et~al.(2024)Angelopoulos, Bates, Fisch, Lei and
+  Schuster}]{crc}
+\bibinfo{author}{Angelopoulos, A.N.}, \bibinfo{author}{Bates, S.},
+  \bibinfo{author}{Fisch, A.}, \bibinfo{author}{Lei, L.},
+  \bibinfo{author}{Schuster, T.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Conformal risk control}, in:
+  \bibinfo{booktitle}{International Conference on Learning Representations}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2208.02814}. \bibinfo{note}{arXiv
+  preprint version}.
+%Type = Inproceedings
+\bibitem[{Arp et~al.(2014)Arp, Spreitzenbarth, H{\"u}bner, Gascon and
+  Rieck}]{arp}
+\bibinfo{author}{Arp, D.}, \bibinfo{author}{Spreitzenbarth, M.},
+  \bibinfo{author}{H{\"u}bner, M.}, \bibinfo{author}{Gascon, H.},
+  \bibinfo{author}{Rieck, K.}, \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{Drebin: Effective and explainable detection of
+  {Android} malware in your pocket}, in: \bibinfo{booktitle}{Network and
+  Distributed System Security Symposium (NDSS)}.
+\newblock \DOIprefix\doi{10.14722/ndss.2014.23247}.
+%Type = Inproceedings
+\bibitem[{Avllazagaj et~al.(2021)Avllazagaj, Zhu, Bilge, Balzarotti and
+  Dumitra{\c{s}}}]{avllazagaj}
+\bibinfo{author}{Avllazagaj, E.}, \bibinfo{author}{Zhu, Z.},
+  \bibinfo{author}{Bilge, L.}, \bibinfo{author}{Balzarotti, D.},
+  \bibinfo{author}{Dumitra{\c{s}}, T.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{When malware changed its mind: An empirical study of
+  variable program behaviors in the real world}, in: \bibinfo{booktitle}{30th
+  USENIX Security Symposium (USENIX Security 21)}, pp.
+  \bibinfo{pages}{3487--3504}.
+%Type = Article
+\bibitem[{Barber et~al.(2023)Barber, Cand{\`e}s, Ramdas and
+  Tibshirani}]{barber}
+\bibinfo{author}{Barber, R.F.}, \bibinfo{author}{Cand{\`e}s, E.J.},
+  \bibinfo{author}{Ramdas, A.}, \bibinfo{author}{Tibshirani, R.J.},
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Conformal prediction beyond exchangeability}.
+\newblock \bibinfo{journal}{The Annals of Statistics} \bibinfo{volume}{51},
+  \bibinfo{pages}{816--845}.
+\newblock \DOIprefix\doi{10.1214/23-AOS2276}.
+%Type = Inproceedings
+\bibitem[{Barbero et~al.(2022)Barbero, Pendlebury, Pierazzi and
+  Cavallaro}]{transcendent}
+\bibinfo{author}{Barbero, F.}, \bibinfo{author}{Pendlebury, F.},
+  \bibinfo{author}{Pierazzi, F.}, \bibinfo{author}{Cavallaro, L.},
+  \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Transcending {Transcend}: Revisiting malware
+  classification in the presence of concept drift}, in:
+  \bibinfo{booktitle}{IEEE Symposium on Security and Privacy (S\&P)}, pp.
+  \bibinfo{pages}{805--823}.
+\newblock \DOIprefix\doi{10.1109/SP46214.2022.9833659}.
+%Type = Article
+\bibitem[{Breiman(2001)}]{breiman}
+\bibinfo{author}{Breiman, L.}, \bibinfo{year}{2001}.
+\newblock \bibinfo{title}{Random forests}.
+\newblock \bibinfo{journal}{Machine Learning} \bibinfo{volume}{45},
+  \bibinfo{pages}{5--32}.
+\newblock \DOIprefix\doi{10.1023/A:1010933404324}.
+%Type = Inproceedings
+\bibitem[{Chen et~al.(2019)Chen, Wu, Rastogi, Liang and Jha}]{rar}
+\bibinfo{author}{Chen, J.}, \bibinfo{author}{Wu, X.}, \bibinfo{author}{Rastogi,
+  V.}, \bibinfo{author}{Liang, Y.}, \bibinfo{author}{Jha, S.},
+  \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Robust attribution regularization}, in:
+  \bibinfo{booktitle}{Advances in Neural Information Processing Systems}.
+%Type = Article
+\bibitem[{Fan et~al.(2021)Fan, Wei, Xie, Liu, Guan and Liu}]{fan}
+\bibinfo{author}{Fan, M.}, \bibinfo{author}{Wei, W.}, \bibinfo{author}{Xie,
+  X.}, \bibinfo{author}{Liu, Y.}, \bibinfo{author}{Guan, X.},
+  \bibinfo{author}{Liu, T.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Can we trust your explanations? {Sanity} checks for
+  interpreters in {Android} malware analysis}.
+\newblock \bibinfo{journal}{IEEE Transactions on Information Forensics and
+  Security} \bibinfo{volume}{16}, \bibinfo{pages}{838--853}.
+\newblock \DOIprefix\doi{10.1109/TIFS.2020.3021924}.
+%Type = Article
+\bibitem[{Fataki and Motumbe(2026)}]{fataki}
+\bibinfo{author}{Fataki, C.A.}, \bibinfo{author}{Motumbe, P.K.},
+  \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{How reliable are {SHAP} and {LIME} explanations for
+  network intrusion detection? {Stability}, faithfulness and manipulability}.
+\newblock \bibinfo{journal}{arXiv preprint arXiv:2612.24426}
+  \DOIprefix\doi{10.48550/arXiv.2612.24426}.
+%Type = Article
+\bibitem[{Galli et~al.(2024)Galli, La~Gatta, Moscato, Postiglione and
+  Sperl{\`\i}}]{behavxai}
+\bibinfo{author}{Galli, A.}, \bibinfo{author}{La~Gatta, V.},
+  \bibinfo{author}{Moscato, V.}, \bibinfo{author}{Postiglione, M.},
+  \bibinfo{author}{Sperl{\`\i}, G.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Explainability in {AI}-based behavioral malware
+  detection systems}.
+\newblock \bibinfo{journal}{Computers \& Security} \bibinfo{volume}{141},
+  \bibinfo{pages}{103842}.
+\newblock \DOIprefix\doi{10.1016/j.cose.2024.103842}.
+%Type = Inproceedings
+\bibitem[{Goldwasser and Hooker(2025)}]{goldwasser}
+\bibinfo{author}{Goldwasser, J.}, \bibinfo{author}{Hooker, G.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Statistical significance of feature importance
+  rankings}, in: \bibinfo{booktitle}{Proceedings of the Forty-first Conference
+  on Uncertainty in Artificial Intelligence}, pp. \bibinfo{pages}{1476--1496}.
+%Type = Article
+\bibitem[{Guerra-Manzanares et~al.(2021)Guerra-Manzanares, Bahsi and
+  N{\~o}mm}]{kronodroid}
+\bibinfo{author}{Guerra-Manzanares, A.}, \bibinfo{author}{Bahsi, H.},
+  \bibinfo{author}{N{\~o}mm, S.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{{KronoDroid}: Time-based hybrid-featured dataset for
+  effective {Android} malware detection and characterization}.
+\newblock \bibinfo{journal}{Computers \& Security} \bibinfo{volume}{110},
+  \bibinfo{pages}{102399}.
+\newblock \DOIprefix\doi{10.1016/j.cose.2021.102399}.
+%Type = Article
+\bibitem[{Guerra-Manzanares et~al.(2022)Guerra-Manzanares, Luckner and
+  Bahsi}]{crossdevice}
+\bibinfo{author}{Guerra-Manzanares, A.}, \bibinfo{author}{Luckner, M.},
+  \bibinfo{author}{Bahsi, H.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Concept drift and cross-device behavior: Challenges
+  and implications for effective {Android} malware detection}.
+\newblock \bibinfo{journal}{Computers \& Security} \bibinfo{volume}{120},
+  \bibinfo{pages}{102757}.
+\newblock \DOIprefix\doi{10.1016/j.cose.2022.102757}.
+%Type = Article
+\bibitem[{Guerra-Manzanares and V{\"a}lbe(2022)}]{crossbench}
+\bibinfo{author}{Guerra-Manzanares, A.}, \bibinfo{author}{V{\"a}lbe, M.},
+  \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Cross-device behavioral consistency: Benchmarking and
+  implications for effective {Android} malware detection}.
+\newblock \bibinfo{journal}{Machine Learning with Applications}
+  \bibinfo{volume}{9}, \bibinfo{pages}{100357}.
+\newblock \DOIprefix\doi{10.1016/j.mlwa.2022.100357}.
+%Type = Inproceedings
+\bibitem[{Haque et~al.(2026)Haque, Hossain, Kamol, Alam, Amalapuram, Talukder
+  and Rahman}]{lamda}
+\bibinfo{author}{Haque, M.A.}, \bibinfo{author}{Hossain, I.},
+  \bibinfo{author}{Kamol, M.M.}, \bibinfo{author}{Alam, M.J.},
+  \bibinfo{author}{Amalapuram, S.K.}, \bibinfo{author}{Talukder, S.},
+  \bibinfo{author}{Rahman, M.S.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{LAMDA}: A longitudinal {Android} malware benchmark
+  for concept drift analysis}, in: \bibinfo{booktitle}{International Conference
+  on Learning Representations}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2505.18551}. \bibinfo{note}{arXiv
+  preprint version}.
+%Type = Misc
+\bibitem[{Hassan(2026)}]{lar}
+\bibinfo{author}{Hassan, J.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Latent attribution regularization: Cross-domain
+  attribution-consistency training for stable {NLP} explanations}.
+\newblock \DOIprefix\doi{10.21203/rs.3.rs-10984984/v1}.
+  \bibinfo{note}{{Research Square} preprint}.
+%Type = Article
+\bibitem[{Ipek and Sen(2026)}]{ipek}
+\bibinfo{author}{Ipek, M.C.}, \bibinfo{author}{Sen, S.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Explainable {Android} malware detection and malicious
+  code localization using graph attention}.
+\newblock \bibinfo{journal}{Journal of Information Security and Applications}
+  \bibinfo{volume}{98}, \bibinfo{pages}{104385}.
+\newblock \DOIprefix\doi{10.1016/j.jisa.2026.104385}.
+%Type = Inproceedings
+\bibitem[{Jin et~al.(2025)Jin, Xue, You, Goel and Wong}]{jin}
+\bibinfo{author}{Jin, H.}, \bibinfo{author}{Xue, A.}, \bibinfo{author}{You,
+  W.}, \bibinfo{author}{Goel, S.}, \bibinfo{author}{Wong, E.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Probabilistic stability guarantees for feature
+  attributions}, in: \bibinfo{booktitle}{Advances in Neural Information
+  Processing Systems}, pp. \bibinfo{pages}{79974--80008}.
+\newblock \DOIprefix\doi{10.52202/085713-2413}.
+%Type = Inproceedings
+\bibitem[{Kaya et~al.(2025)Kaya, Chen, Botacin, Saha, Pierazzi, Cavallaro,
+  Wagner and Dumitra{\c{s}}}]{kaya}
+\bibinfo{author}{Kaya, Y.}, \bibinfo{author}{Chen, Y.},
+  \bibinfo{author}{Botacin, M.}, \bibinfo{author}{Saha, S.},
+  \bibinfo{author}{Pierazzi, F.}, \bibinfo{author}{Cavallaro, L.},
+  \bibinfo{author}{Wagner, D.}, \bibinfo{author}{Dumitra{\c{s}}, T.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{ML}-based behavioral malware detection is far from a
+  solved problem}, in: \bibinfo{booktitle}{IEEE Conference on Secure and
+  Trustworthy Machine Learning (SaTML)}, pp. \bibinfo{pages}{921--940}.
+\newblock \DOIprefix\doi{10.1109/SaTML64287.2025.00056}.
+%Type = Inproceedings
+\bibitem[{Ke et~al.(2017)Ke, Meng, Finley, Wang, Chen, Ma, Ye and
+  Liu}]{lightgbm}
+\bibinfo{author}{Ke, G.}, \bibinfo{author}{Meng, Q.}, \bibinfo{author}{Finley,
+  T.}, \bibinfo{author}{Wang, T.}, \bibinfo{author}{Chen, W.},
+  \bibinfo{author}{Ma, W.}, \bibinfo{author}{Ye, Q.}, \bibinfo{author}{Liu,
+  T.Y.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{{LightGBM}: A highly efficient gradient boosting
+  decision tree}, in: \bibinfo{booktitle}{Advances in Neural Information
+  Processing Systems}.
+%Type = Inproceedings
+\bibitem[{Keyes et~al.(2021)Keyes, Li, Kaur, Lashkari, Gagnon and
+  Massicotte}]{entroplyzer}
+\bibinfo{author}{Keyes, D.S.}, \bibinfo{author}{Li, B.}, \bibinfo{author}{Kaur,
+  G.}, \bibinfo{author}{Lashkari, A.H.}, \bibinfo{author}{Gagnon, F.},
+  \bibinfo{author}{Massicotte, F.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{{EntropLyzer}: {Android} malware classification and
+  characterization using entropy analysis of dynamic characteristics}, in:
+  \bibinfo{booktitle}{Reconciling Data Analytics, Automation, Privacy, and
+  Security: A Big Data Challenge (RDAAPS)}, pp. \bibinfo{pages}{1--12}.
+\newblock \DOIprefix\doi{10.1109/RDAAPS48126.2021.9452002}.
+%Type = Article
+\bibitem[{Krishna et~al.(2024)Krishna, Han, Gu, Wu, Jabbari and
+  Lakkaraju}]{disagree}
+\bibinfo{author}{Krishna, S.}, \bibinfo{author}{Han, T.}, \bibinfo{author}{Gu,
+  A.}, \bibinfo{author}{Wu, S.}, \bibinfo{author}{Jabbari, S.},
+  \bibinfo{author}{Lakkaraju, H.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{The disagreement problem in explainable machine
+  learning: A practitioner's perspective}.
+\newblock \bibinfo{journal}{Transactions on Machine Learning Research}
+  \DOIprefix\doi{10.48550/arXiv.2202.01602}. \bibinfo{note}{arXiv preprint
+  version}.
+%Type = Article
+\bibitem[{Lundberg et~al.(2020)Lundberg, Erion, Chen, DeGrave, Prutkin, Nair,
+  Katz, Himmelfarb, Bansal and Lee}]{treeshap}
+\bibinfo{author}{Lundberg, S.M.}, \bibinfo{author}{Erion, G.},
+  \bibinfo{author}{Chen, H.}, \bibinfo{author}{DeGrave, A.},
+  \bibinfo{author}{Prutkin, J.M.}, \bibinfo{author}{Nair, B.},
+  \bibinfo{author}{Katz, R.}, \bibinfo{author}{Himmelfarb, J.},
+  \bibinfo{author}{Bansal, N.}, \bibinfo{author}{Lee, S.I.},
+  \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{From local explanations to global understanding with
+  explainable {AI} for trees}.
+\newblock \bibinfo{journal}{Nature Machine Intelligence} \bibinfo{volume}{2},
+  \bibinfo{pages}{56--67}.
+\newblock \DOIprefix\doi{10.1038/s42256-019-0138-9}.
+%Type = Inproceedings
+\bibitem[{Lundberg and Lee(2017)}]{shap}
+\bibinfo{author}{Lundberg, S.M.}, \bibinfo{author}{Lee, S.I.},
+  \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{A unified approach to interpreting model
+  predictions}, in: \bibinfo{editor}{Guyon, I.}, \bibinfo{editor}{Luxburg,
+  U.V.}, \bibinfo{editor}{Bengio, S.}, \bibinfo{editor}{Wallach, H.},
+  \bibinfo{editor}{Fergus, R.}, \bibinfo{editor}{Vishwanathan, S.},
+  \bibinfo{editor}{Garnett, R.} (Eds.), \bibinfo{booktitle}{Advances in Neural
+  Information Processing Systems}, \bibinfo{publisher}{Curran Associates,
+  Inc.}. pp. \bibinfo{pages}{4765--4774}.
+%Type = Inproceedings
+\bibitem[{Monteiro~Paes et~al.(2024)Monteiro~Paes, Wei and Calmon}]{selective}
+\bibinfo{author}{Monteiro~Paes, L.}, \bibinfo{author}{Wei, D.},
+  \bibinfo{author}{Calmon, F.P.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Selective explanations}, in:
+  \bibinfo{booktitle}{Advances in Neural Information Processing Systems}, pp.
+  \bibinfo{pages}{55562--55590}.
+\newblock \DOIprefix\doi{10.52202/079017-1765}.
+%Type = Inproceedings
+\bibitem[{Pendlebury et~al.(2019)Pendlebury, Pierazzi, Jordaney, Kinder and
+  Cavallaro}]{tesseract}
+\bibinfo{author}{Pendlebury, F.}, \bibinfo{author}{Pierazzi, F.},
+  \bibinfo{author}{Jordaney, R.}, \bibinfo{author}{Kinder, J.},
+  \bibinfo{author}{Cavallaro, L.}, \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{{TESSERACT}: Eliminating experimental bias in malware
+  classification across space and time}, in: \bibinfo{booktitle}{28th USENIX
+  security symposium (USENIX Security 19)}, pp. \bibinfo{pages}{729--746}.
+%Type = Inproceedings
+\bibitem[{Rahali et~al.(2020)Rahali, Lashkari, Kaur, Taheri, Gagnon and
+  Massicotte}]{didroid}
+\bibinfo{author}{Rahali, A.}, \bibinfo{author}{Lashkari, A.H.},
+  \bibinfo{author}{Kaur, G.}, \bibinfo{author}{Taheri, L.},
+  \bibinfo{author}{Gagnon, F.}, \bibinfo{author}{Massicotte, F.},
+  \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{{DIDroid}: {Android} malware classification and
+  characterization using deep image learning}, in: \bibinfo{booktitle}{10th
+  International Conference on Communication and Network Security (ICCNS)}, pp.
+  \bibinfo{pages}{70--82}.
+\newblock \DOIprefix\doi{10.1145/3442520.3442522}.
+%Type = Inproceedings
+\bibitem[{Ribeiro et~al.(2016)Ribeiro, Singh and Guestrin}]{lime}
+\bibinfo{author}{Ribeiro, M.T.}, \bibinfo{author}{Singh, S.},
+  \bibinfo{author}{Guestrin, C.}, \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{{``Why Should I Trust You?''}: Explaining the
+  predictions of any classifier}, in: \bibinfo{booktitle}{Proceedings of the
+  22nd ACM SIGKDD International Conference on Knowledge Discovery and Data
+  Mining}, pp. \bibinfo{pages}{1135--1144}.
+\newblock \DOIprefix\doi{10.1145/2939672.2939778}.
+%Type = Misc
+\bibitem[{S{\'a}nchez-S{\'a}nchez and Garc{\'i}a-Gonz{\'a}lez(2026)}]{stale}
+\bibinfo{author}{S{\'a}nchez-S{\'a}nchez, P.},
+  \bibinfo{author}{Garc{\'i}a-Gonz{\'a}lez, J.R.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Stable but stale: Feature-attribution explanations
+  under natural and synthetic distribution shift}.
+\newblock \DOIprefix\doi{10.21203/rs.3.rs-11860763/v1}.
+  \bibinfo{note}{{Research Square} preprint}.
+%Type = Article
+\bibitem[{Soi et~al.(2024)Soi, Sanna, Maiorca and Giacinto}]{soi}
+\bibinfo{author}{Soi, D.}, \bibinfo{author}{Sanna, A.},
+  \bibinfo{author}{Maiorca, D.}, \bibinfo{author}{Giacinto, G.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Enhancing {Android} malware detection explainability
+  through function call graph {APIs}}.
+\newblock \bibinfo{journal}{Journal of Information Security and Applications}
+  \bibinfo{volume}{80}, \bibinfo{pages}{103691}.
+\newblock \DOIprefix\doi{10.1016/j.jisa.2023.103691}.
+%Type = Inproceedings
+\bibitem[{Stradiotti et~al.(2026)Stradiotti, Pesenti, Teso and Davis}]{rex}
+\bibinfo{author}{Stradiotti, L.}, \bibinfo{author}{Pesenti, D.},
+  \bibinfo{author}{Teso, S.}, \bibinfo{author}{Davis, J.},
+  \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Knowing what you cannot explain: Learning to reject
+  low-quality explanations}, in: \bibinfo{booktitle}{Machine Learning and
+  Knowledge Discovery in Databases. Research Track},
+  \bibinfo{publisher}{Springer}. pp. \bibinfo{pages}{188--204}.
+\newblock \DOIprefix\doi{10.1007/978-3-032-37657-2_11}.
+%Type = Inproceedings
+\bibitem[{Subramaniakuppusamy and Gajjar(2026)}]{fass}
+\bibinfo{author}{Subramaniakuppusamy, K.}, \bibinfo{author}{Gajjar, J.},
+  \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Feature attribution stability suite: How stable are
+  post-hoc attributions?}, in: \bibinfo{booktitle}{Proceedings of the IEEE/CVF
+  Conference on Computer Vision and Pattern Recognition Workshops (XAI4CV)}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2604.02532}. \bibinfo{note}{arXiv
+  preprint version}.
+%Type = Inproceedings
+\bibitem[{Sundararajan et~al.(2017)Sundararajan, Taly and Yan}]{ig}
+\bibinfo{author}{Sundararajan, M.}, \bibinfo{author}{Taly, A.},
+  \bibinfo{author}{Yan, Q.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Axiomatic attribution for deep networks}, in:
+  \bibinfo{booktitle}{International Conference on Machine Learning}, pp.
+  \bibinfo{pages}{3319--3328}.
+%Type = Inproceedings
+\bibitem[{Taori et~al.(2020)Taori, Dave, Shankar, Carlini, Recht and
+  Schmidt}]{taori}
+\bibinfo{author}{Taori, R.}, \bibinfo{author}{Dave, A.},
+  \bibinfo{author}{Shankar, V.}, \bibinfo{author}{Carlini, N.},
+  \bibinfo{author}{Recht, B.}, \bibinfo{author}{Schmidt, L.},
+  \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Measuring robustness to natural distribution shifts
+  in image classification}, in: \bibinfo{booktitle}{Advances in Neural
+  Information Processing Systems}.
+%Type = Inproceedings
+\bibitem[{Wang and Kong(2022)}]{wangkong}
+\bibinfo{author}{Wang, F.}, \bibinfo{author}{Kong, A.W.K.},
+  \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Exploiting the relationship between {Kendall's} rank
+  correlation and cosine similarity for attribution protection}, in:
+  \bibinfo{booktitle}{Advances in Neural Information Processing Systems}, pp.
+  \bibinfo{pages}{20580--20591}.
+\newblock \DOIprefix\doi{10.52202/068431-1496}.
+%Type = Inproceedings
+\bibitem[{Warnecke et~al.(2020)Warnecke, Arp, Wressnegger and Rieck}]{warnecke}
+\bibinfo{author}{Warnecke, A.}, \bibinfo{author}{Arp, D.},
+  \bibinfo{author}{Wressnegger, C.}, \bibinfo{author}{Rieck, K.},
+  \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Evaluating explanation methods for deep learning in
+  security}, in: \bibinfo{booktitle}{2020 IEEE European Symposium on Security
+  and Privacy (EuroS\&P)}, \bibinfo{organization}{IEEE}. pp.
+  \bibinfo{pages}{158--174}.
+\newblock \DOIprefix\doi{10.1109/EuroSP48549.2020.00018}.
+%Type = Article
+\bibitem[{Waudby-Smith and Ramdas(2024)}]{betting}
+\bibinfo{author}{Waudby-Smith, I.}, \bibinfo{author}{Ramdas, A.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Estimating means of bounded random variables by
+  betting}.
+\newblock \bibinfo{journal}{Journal of the Royal Statistical Society Series B:
+  Statistical Methodology} \bibinfo{volume}{86}, \bibinfo{pages}{1--27}.
+\newblock \DOIprefix\doi{10.1093/jrsssb/qkad009}.
+%Type = Article
+\bibitem[{Wu et~al.(2025)Wu, Schlegel and Batista-Navarro}]{mrc}
+\bibinfo{author}{Wu, Y.}, \bibinfo{author}{Schlegel, V.},
+  \bibinfo{author}{Batista-Navarro, R.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Pay attention to real world perturbations! {Natural}
+  robustness evaluation in machine reading comprehension}.
+\newblock \bibinfo{journal}{arXiv preprint arXiv:2502.16523}
+  \DOIprefix\doi{10.48550/arXiv.2502.16523}.
+%Type = Inproceedings
+\bibitem[{Xue et~al.(2023)Xue, Alur and Wong}]{mus}
+\bibinfo{author}{Xue, A.}, \bibinfo{author}{Alur, R.}, \bibinfo{author}{Wong,
+  E.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Stability guarantees for feature attributions with
+  multiplicative smoothing}, in: \bibinfo{booktitle}{Advances in Neural
+  Information Processing Systems}, pp. \bibinfo{pages}{62388--62413}.
+\newblock \DOIprefix\doi{10.52202/075280-2724}.
+
+\end{thebibliography}

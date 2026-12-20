@@ -1,0 +1,58 @@
+[K1_Syscall/emu] X=(63681, 133), label=Malware, classes=2
+[K2_Perm/emu] X=(63681, 144), label=Malware, classes=2
+krono_emu K1_Syscall s47 d=133 swap1=0.832 dp=0.025 (18s)
+krono_emu K2_Perm s47 d=144 swap1=0.709 dp=0.110 (25s)
+krono_emu K1_Syscall s48 d=133 swap1=0.825 dp=0.023 (17s)
+krono_emu K2_Perm s48 d=144 swap1=0.729 dp=0.110 (25s)
+krono_emu K1_Syscall s49 d=133 swap1=0.831 dp=0.032 (17s)
+krono_emu K2_Perm s49 d=144 swap1=0.721 dp=0.118 (24s)
+krono_emu K1_Syscall s50 d=133 swap1=0.825 dp=0.028 (17s)
+krono_emu K2_Perm s50 d=144 swap1=0.708 dp=0.108 (25s)
+krono_emu K1_Syscall s51 d=133 swap1=0.831 dp=0.027 (17s)
+krono_emu K2_Perm s51 d=144 swap1=0.699 dp=0.115 (26s)
+[K1_Syscall/real] X=(77494, 111), label=Malware, classes=2
+[K2_Perm/real] X=(77494, 175), label=Malware, classes=2
+krono_real K1_Syscall s47 d=111 swap1=0.829 dp=0.025 (16s)
+krono_real K2_Perm s47 d=175 swap1=0.789 dp=0.043 (23s)
+krono_real K1_Syscall s48 d=111 swap1=0.854 dp=0.016 (16s)
+krono_real K2_Perm s48 d=175 swap1=0.803 dp=0.034 (23s)
+krono_real K1_Syscall s49 d=111 swap1=0.833 dp=0.027 (17s)
+krono_real K2_Perm s49 d=175 swap1=0.796 dp=0.038 (23s)
+krono_real K1_Syscall s50 d=111 swap1=0.823 dp=0.040 (16s)
+krono_real K2_Perm s50 d=175 swap1=0.781 dp=0.044 (21s)
+krono_real K1_Syscall s51 d=111 swap1=0.823 dp=0.034 (17s)
+krono_real K2_Perm s51 d=175 swap1=0.792 dp=0.036 (22s)
+[M1] X=(11598, 139), label='Class', classes=['Adware', 'Banking', 'SMS', 'Riskware', 'Benign']
+[M2] X=(11598, 470), label='Class', classes=['Adware', 'Banking', 'SMS', 'Riskware', 'Benign']
+[M3] freq>= 10: kept 3077/31651
+[M3] X=(11598, 3077), label='BORROWED_FROM_M2', classes=['Adware', 'Banking', 'SMS', 'Riskware', 'Benign']
+maldroid M1 s47 d=139 swap1=0.907 dp=0.009 (90s)
+maldroid M2 s47 d=470 swap1=0.950 dp=0.003 (112s)
+maldroid M3 s47 d=3077 swap1=0.955 dp=0.001 (68s)
+maldroid M1 s48 d=139 swap1=0.924 dp=0.016 (97s)
+maldroid M2 s48 d=470 swap1=0.944 dp=0.002 (113s)
+maldroid M3 s48 d=3077 swap1=0.954 dp=0.002 (65s)
+maldroid M1 s49 d=139 swap1=0.914 dp=0.005 (88s)
+maldroid M2 s49 d=470 swap1=0.945 dp=0.001 (103s)
+maldroid M3 s49 d=3077 swap1=0.957 dp=0.002 (66s)
+maldroid M1 s50 d=139 swap1=0.902 dp=0.015 (95s)
+maldroid M2 s50 d=470 swap1=0.940 dp=0.006 (117s)
+maldroid M3 s50 d=3077 swap1=0.955 dp=0.005 (64s)
+maldroid M1 s51 d=139 swap1=0.912 dp=0.009 (99s)
+maldroid M2 s51 d=470 swap1=0.930 dp=0.004 (112s)
+maldroid M3 s51 d=3077 swap1=0.969 dp=0.002 (66s)
+[CCCS] found 14 after_reboot files
+[CCCS] 22029 apps; 12 categories
+[D1_API] X=(22029, 91), classes=['Adware', 'Backdoor', 'FileInfector', 'PUA', 'Ransomware', 'Riskware', 'Scareware', 'Trojan', 'Trojan_Banker', 'Trojan_Dropper', 'Trojan_SMS', 'Trojan_Spy']
+[D2_Memory] X=(22029, 21), classes=['Adware', 'Backdoor', 'FileInfector', 'PUA', 'Ransomware', 'Riskware', 'Scareware', 'Trojan', 'Trojan_Banker', 'Trojan_Dropper', 'Trojan_SMS', 'Trojan_Spy']
+[D3_NetSys] X=(22029, 13), classes=['Adware', 'Backdoor', 'FileInfector', 'PUA', 'Ransomware', 'Riskware', 'Scareware', 'Trojan', 'Trojan_Banker', 'Trojan_Dropper', 'Trojan_SMS', 'Trojan_Spy']
+cccs D1_API s47 d=91 swap1=0.807 dp=0.056 (164s)
+cccs D2_Memory s47 d=21 swap1=0.613 dp=0.142 (96s)
+cccs D1_API s48 d=91 swap1=0.792 dp=0.092 (164s)
+cccs D2_Memory s48 d=21 swap1=0.613 dp=0.159 (96s)
+cccs D1_API s49 d=91 swap1=0.806 dp=0.070 (157s)
+cccs D2_Memory s49 d=21 swap1=0.626 dp=0.157 (95s)
+cccs D1_API s50 d=91 swap1=0.782 dp=0.056 (160s)
+cccs D2_Memory s50 d=21 swap1=0.620 dp=0.179 (96s)
+cccs D1_API s51 d=91 swap1=0.799 dp=0.056 (158s)
+cccs D2_Memory s51 d=21 swap1=0.615 dp=0.146 (95s)

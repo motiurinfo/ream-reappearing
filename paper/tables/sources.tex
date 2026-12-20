@@ -1,0 +1,14 @@
+\begin{tabular}{lrrr@{\hskip 10pt}rrr@{\hskip 10pt}rrr@{\hskip 10pt}rrr}
+\toprule
+& \multicolumn{3}{c}{Train and calibrate} & \multicolumn{3}{c}{Calibrate only} & \multicolumn{3}{c}{Train only} & \multicolumn{3}{c}{\makecell{Features lost\\(train only)}}\\
+ Noise source & LGB & NN & RF & LGB & NN & RF & LGB & NN & RF & LGB & NN & RF \\
+\midrule
+Jitter, mild & 50.2 & 59.2 & 44.0 & 10.4 & 14.0 & 7.7 & 8.1 & 8.1 & 8.2 & 3.7$\times$ & 10.1$\times$ & 4.8$\times$ \\
+Jitter, strong & 36.1 & 44.4 & 33.1 & 2.5 & 1.3 & 1.2 & 8.2 & 7.6 & 8.3 & 3.9$\times$ & 9.5$\times$ & 4.1$\times$ \\
+Removal & 40.3 & 45.3 & 34.8 & 3.2 & 1.0 & 1.9 & 8.1 & 8.6 & 8.8 & 4.0$\times$ & 7.6$\times$ & 4.3$\times$ \\
+Marginal & 30.2 & 34.5 & 24.7 & 2.5 & 1.9 & 1.8 & 9.0 & 8.4 & 9.1 & 2.6$\times$ & 10.8$\times$ & 3.5$\times$ \\
+Mixture & 38.4 & 42.3 & 33.2 & 3.9 & 1.9 & 2.2 & 8.8 & 8.7 & 9.0 & 3.0$\times$ & 18.5$\times$ & 3.2$\times$ \\
+\midrule
+Real reruns & 8.3 & 8.0 & 8.1 & 8.3 & 8.0 & 8.1 & 8.3 & 8.0 & 8.1 & -- & -- & -- \\
+\bottomrule
+\end{tabular}

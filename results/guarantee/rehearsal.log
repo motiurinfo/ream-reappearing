@@ -1,0 +1,17 @@
+pilot 5632 training apps, 5713 evaluation apps, 4907 packages
+0 lgbm both 10s
+0 lgbm unpaired 21s
+0 mlp both 10s
+0 mlp unpaired 20s
+1 lgbm both 10s
+1 lgbm unpaired 20s
+1 mlp both 10s
+1 mlp unpaired 20s
+2 lgbm both 10s
+2 lgbm unpaired 20s
+2 mlp both 9s
+2 mlp unpaired 20s
+3 lgbm both 11s
+3 lgbm unpaired 21s
+3 mlp both 9s
+3 mlp unpaired 20s

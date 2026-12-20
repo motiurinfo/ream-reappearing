@@ -1,0 +1,472 @@
+%% Manuscript for the Journal of Information Security and Applications. Compile with pdfLaTeX and BibTeX (Overleaf: main document main.tex).
+%% tables/ and figs/ are built by build.py, example.py and ../experiments/breakdown/figure.py. Do not edit tables/ by hand.
+\documentclass[a4paper,11pt,fleqn,review]{cas-sc}
+\geometry{paperwidth=210mm,paperheight=297mm,hmargin={28mm,28mm},vmargin={26mm,26mm},headsep=14pt,footskip=24pt}
+\usepackage[switch,pagewise]{lineno}
+\usepackage[authoryear,round]{natbib}
+\usepackage{amsmath,amssymb,booktabs,algorithm,algpseudocode,xcolor,array,makecell,tikz}
+\usepackage[expansion=false]{microtype}
+\usetikzlibrary{positioning,arrows.meta}
+\makeatletter\providecommand\insert@pcolumn{\insert@column}\makeatother % only needed where colortbl is newer than array
+\graphicspath{{figs/}}
+\providecommand{\DOIprefix}{doi: }
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{\path{#1}}}
+\newcommand{\tabsize}{\footnotesize\setlength{\tabcolsep}{4pt}}
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+\linenumbers
+
+\shorttitle{Will This Explanation Survive a Second Run?}
+\shortauthors{S.S.M.M. Rahman and T. Islam}
+\title[mode=title]{Will This Explanation Survive a Second Run? Calibrating and Training Android Malware Explanations on Real Re-executions}
+\author[inst1,inst2]{Sheikh Shah Mohammad Motiur Rahman}[orcid=0000-0001-5278-5186]
+\cormark[1]
+\ead{sheikh.rahman@umontreal.ca}
+\credit{Conceptualization, Methodology, Software, Investigation, Writing -- original draft}
+
+\affiliation[inst1]{organization={Department of Neuroscience, University of Montreal},
+            city={Montreal},
+            state={Quebec},
+            country={Canada}}
+
+\affiliation[inst2]{organization={Department of Software Engineering, Daffodil International University},
+            city={Dhaka},
+            country={Bangladesh}}
+
+\author[inst2]{Takia Islam}
+\ead{takia35-1014@diu.edu.bd}
+\credit{Methodology, Validation, Writing -- review \& editing}
+
+\cortext[cor1]{Corresponding author}
+
+\begin{abstract}
+Security analysts act on the reasons that a malware detector gives: they write rules, dismiss alerts or decide where to look next. We show that these reasons often do not survive a second execution of the same app. Using 62,765 Android apps run on both a real device and an emulator, we find that only 45\% of a fixed detector's top-10 features reappear in the second run (36\% for a neural network). Mild synthetic noise, a common stability check, suggests over 80\%. Noise cannot replace real second runs: when selectors are built on it, 30--59\% of the features they report fail to reappear. We therefore use real runs in two defences. The first reports only features that are likely to reappear, or none, and keeps the average error below a 10\% target on held-out apps from the same period; about 500 apps executed twice are enough. The second trains a detector whose explanations agree across runs. On apps not used before, it raises agreement above chance from 0.23 to 0.39 in all ten random splits, at a cost of 1.3 points of accuracy against gradient boosting and less influential reasons. For newer apps the error stays low mainly because fewer apps are explained. The two runs differ in environment, so exact repeats may vary less.
+\end{abstract}
+
+\begin{highlights}
+\item Over half of a detector's top-10 reasons typically change when an app is rerun
+\item Mild synthetic noise suggests that over 80\% of the same reasons would survive
+\item A learned selector reports only features likely to reappear, with error below 10\%
+\item Training on paired runs raises agreement above chance from 0.23 to 0.39
+\item The cost is 1.3 points of accuracy and reasons with less influence on the output
+\end{highlights}
+
+\begin{keywords}
+Android malware \sep explainable machine learning \sep explanation stability \sep conformal risk control \sep explanation regularisation \sep dynamic analysis \sep concept drift
+\end{keywords}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Run the same Android app once on a real device and once on an emulator, and a malware detector will usually give the same verdict, but for largely different reasons. With one fixed detector, the verdict changes for 12\% of apps. The reasons change far more: of the ten features that contributed most to the first verdict, only 45\% are still among the top ten, with the same sign, in the second run. For a neural network the share is 36\%.
+
+This matters because the reasons are used. An analyst who reads that a verdict rests on certain system calls may write a detection rule around them, dismiss the alert because they look harmless, or decide what to examine next. Each of these steps assumes that the named features describe the app. If they describe only one execution, the rule may miss the same app elsewhere and the report may not be reproducible by a colleague. Figure~\ref{fig:example} shows such a case. The detector calls the app malware both times, but only four of its ten strongest reasons return, and the strongest one is not among them.
+
+\begin{figure}[!tb]
+\centering\includegraphics[width=.95\linewidth]{one_app_two_runs.pdf}
+\caption{One malware app, two executions, one LightGBM detector. Blue features are in the top 10 of both runs with the same sign. Bold labels mark the two features that our method would report after the first run. The app was chosen by rule: the first test app that is detected in both runs, has four reappearing features and two reported ones, and where both reported features reappear. That last condition holds for 34 of the 40 apps that meet the others.}
+\label{fig:example}
+\end{figure}
+
+\paragraph{Why the problem goes unnoticed.}
+Explanations are now a common part of Android malware detectors, from API calls \citep{soi} to malicious code regions \citep{ipek}. Those two systems use static analysis, where the input is the same each time. Detectors based on runtime behaviour are different: their input is one recorded execution, and the next one will not be identical. Whether the explanation holds is rarely tested by executing the app again. Stability is normally checked by adding noise to the input, changing the explainer's random seed or retraining the model \citep{alvarez,warnecke,fan,fataki}. On our data this check gives false confidence. Mild synthetic noise suggests that 81--84\% of the top reasons would survive, where real second runs show 36--50\% across three detectors. Noise also does not help to pick out the reliable reasons. For our two main detectors, when selectors are built on noise, 30--59\% of the features they report fail to reappear.
+
+\paragraph{Our approach.}
+We treat an explanation as evidence about an app, and test it as other evidence is tested: by repeating the observation. KronoDroid \citep{kronodroid} makes this possible, because many of its apps were executed in both environments. Matching them by file hash gives 62,765 pairs (Section~\ref{sec:data} and Table~\ref{tab:data}). We use the pairs to measure the problem and then to reduce it in two ways that a security team could apply. Neither needs a second run of a new app at the time of analysis.
+
+The first leaves the detector as it is and filters what the analyst sees. From apps that were executed twice, we learn which features tend to return. For a new app we report only those, or state that no reason is reliable enough. The second changes the detector. We train it on both runs of each app, with a penalty when the two explanations differ.
+
+Our contributions are as follows.
+\begin{enumerate}
+\item \textbf{A security finding.} We show how much the explanation of an individual app changes between two real executions, for three detectors and against a chance level. The gap to synthetic noise remains after removing device-specific and correlated features (Sections~\ref{sec:change} and~\ref{sec:synthetic}).
+\item \textbf{Explanations with a controlled error.} Our filter keeps the average share of reported features that fail to return below a 10\% target, for held-out apps of the same period (Sections~\ref{sec:method} and~\ref{sec:period}). A stricter version controls the error among the apps that do receive an explanation. About 500 apps executed twice are enough for the average target (Section~\ref{sec:guarantee}).
+\item \textbf{A detector with more repeatable reasons.} On apps not used before, training on real pairs raises agreement above chance from 0.23 to 0.39. The cost is 1.3 points of accuracy against LightGBM, 0.6 points against the same network without the penalty, and top reasons that influence the output less (Section~\ref{sec:stable}).
+\item \textbf{Tests that could fail.} We wrote down the success criteria before each test on held-out apps and report those that were missed (Table~\ref{tab:rules}).
+\end{enumerate}
+To our knowledge, this is the first study to calibrate per-feature malware explanations on real re-executions, and the first to train a detector to keep its explanations consistent across them.
+
+\paragraph{Scope.}
+Three limits should be clear from the start. Our two runs differ in environment, so the results do not show how much an exact repeat would vary. The filter does not keep pace with a changing app population: for newer apps its average error stays low mainly because over a third of them receive no explanation (Section~\ref{sec:newer}), and on a second dataset its advantage was not consistent (Section~\ref{sec:cccs}). Finally, a reason that returns is not necessarily correct or causal. Returning is only a minimum requirement: a reason that disappears when the app is run again is a weak basis for action.
+
+\section{Related work}\label{sec:related}
+\paragraph{Behaviour that varies between executions.}
+Malware does not behave the same way everywhere. \citet{avllazagaj} measured this in 7.6 million traces from 5.4 million real hosts. \citet{kaya} showed that detectors trained in a sandbox transfer poorly to endpoints, and trained models to behave consistently on different traces of one sample. They also found that traces from the same sandbox are mostly similar, while traces from different hosts are not. On Android, \citet{crossbench} ran 16 apps on nine devices and found different system calls and lower accuracy across devices.
+
+The closest study to our measurement is \citet{crossdevice}, which also uses KronoDroid. It shows that the same apps differ between device and emulator, that training on one and testing on the other hurts detection, and that \emph{global} feature importance differs between models trained on each. We start from that finding and ask a different question. We keep one detector fixed and follow the explanation of an \emph{individual app} across its two runs. We then compare the change with chance and with synthetic noise, and predict which features survive.
+
+\paragraph{Explanation stability.}
+Post-hoc explanations such as LIME \citep{lime} and SHAP \citep{shap} are common in malware detection \citep{behavxai}, as are detectors that explain themselves \citep{arp}. Explanations can change under small input changes \citep{alvarez} and differ between methods \citep{disagree}, and their quality in security tasks has been questioned \citep{warnecke,fan}. Recent work adds a benchmark \citep{fass} and an audit of SHAP and LIME for intrusion detection under explainer seeds, 5\% jitter and retraining \citep{fataki}. \citet{aggul} compares SHAP with LIME and finds that much of their overlap also occurs between different flows with the same predicted class. Our chance level follows the same logic. Those conditions are synthetic or internal to the model. Ours is a second observation of the same app.
+
+For model accuracy, it is known from image classification that synthetic perturbations are a poor guide to natural variation \citep{taori}, and the same question has been studied in reading comprehension \citep{mrc}. \citet{stale} study explanations under natural and synthetic \emph{population} shift. We study two observations of the \emph{same instance}.
+
+\paragraph{Guarantees and rejection for explanations.}
+Several methods certify attributions, but against other sources of error. \citet{mus} and \citet{jin} certify that a prediction is stable when features are added to an explanation. \citet{goldwasser} control sampling error in feature rankings. \citet{alkhatib} give conformal intervals for approximated explanation scores. Others detect poor explanations: \citet{selective} find and improve low-quality fast explanations, and \citet{rex} learn to reject whole explanations of low quality. Our target differs in two ways. The label is whether a feature reappears in a real rerun, and the decision is made for each feature.
+
+\paragraph{Training for stable explanations.}
+Explanations can be made more stable during training. \citet{rar} penalise changes in Integrated Gradients around each input, and \citet{wangkong} use the cosine similarity between the attributions of an input and an artificially perturbed copy. \citet{lar} applies the same idea to synonym substitutions in text. Our loss is of the same kind. The difference is the pair: we compare two real executions of one app, and our experiments test whether that matters. \citet{kaya} also train on pairs of real traces, but their cosine term compares the embeddings of the two traces and not the explanations. It raised the detection rate by 1--2 points. We include a version of it for our network as a baseline. In a limited search we found no work that matches explanations across real executions.
+
+\paragraph{Conformal methods and drift.}
+Conformal risk control \citep{crc} bounds the expected value of a monotone loss when calibration and test data are exchangeable. Malware changes over time \citep{tesseract,lamda}, so exchangeability cannot be assumed across periods \citep{barber}. Rejecting uncertain predictions under drift is established for malware classifiers \citep{transcendent}. To control the error among explained apps we use the learn-then-test framework \citep{ltt} with a test based on betting \citep{betting}. We use these tools without changes. What is new is the problem we apply them to.
+
+\section{Data and problem}\label{sec:data}
+\subsection{Paired executions}
+\paragraph{KronoDroid.}
+Each app was executed once on a real phone (Samsung A6, ARM processor) and once on an Android emulator (a Nexus 5X instance, x86 processor). Both ran Android 8.0 and used the same scripts \citep{kronodroid}. The app was started with the monkey tool and ran for up to 60 seconds without user input, while strace recorded the system calls of its main process. Each app is described by how often it made each system call \citep{kronodroid,crossdevice}. We keep the apps whose SHA-256 hash occurs exactly once in each part, which gives 62,765 pairs (28,059 malware). The features are the 90 columns of system-call data that both parts share, including the total number of calls; the two processor types do not offer the same set of calls. Run~A, the one we explain, is the real device. Run~B, the rerun, is the emulator.
+
+\paragraph{CCCS-CIC-AndMal-2020.}
+This dataset \citep{didroid,entroplyzer} provides dynamic features of malware before and after a reboot of an emulated environment. Matching by hash gives 19,169 pairs. We use 105 API-call features and 12 malware categories, so the detector predicts the category. Our pairs contain no benign apps.
+
+\begin{table}[!tb]
+\centering\tabsize
+\caption{Use of the paired apps. Subsets are defined by the first character of the file hash. In KronoDroid, apps that share a package name with an earlier subset are left out of the later ones (10,812 apps). In CCCS, two unspecific categories and apps whose category differs between runs are left out.}\label{tab:data}
+\begin{tabular}{llrr>{\raggedright\arraybackslash}p{58mm}}
+\toprule
+Dataset & Subset & Apps & Malware & Use \\
+\midrule
+KronoDroid & Pilot & 16,299 & 7,649 & Design and debugging \\
+ & Confirmation & 24,892 & 9,060 & Sections~\ref{sec:change}--\ref{sec:influence}; training in Sections~\ref{sec:guarantee}, \ref{sec:stable}, \ref{sec:newer} \\
+ & Sealed, 2014--2020 & 2,343 & 2,020 & Section~\ref{sec:newer}, used once \\
+ & Sealed, 2008--2013 & 6,223 & 1,468 & Final test, Sections~\ref{sec:guarantee} and~\ref{sec:stable}, used once \\
+ & Sealed, reserved & 2,030 & 469 & Not used; kept for a repeat-run study \\
+ & Sealed, other dates & 166 & 42 & Not used \\
+CCCS & Pilot & 7,888 & 7,888 & Design and debugging \\
+ & Confirmation & 8,790 & 8,790 & Section~\ref{sec:cccs} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What counts as reappearing}
+Let $f$ be a trained detector and $\phi(x)\in\mathbb{R}^d$ the attribution of its output at input $x$. An app has two observations, $x^A$ and $x^B$. Let $T(x)$ be the ten features with the largest $|\phi_j(x)|$. A feature $j\in T(x^A)$ \emph{reappears} if
+\begin{equation}
+j\in T(x^B)\quad\text{and}\quad \operatorname{sign}\phi_j(x^B)=\operatorname{sign}\phi_j(x^A),
+\end{equation}
+where both attributions explain the class predicted in run~A. The detector and the explainer are the same for both runs. The explainers we use are deterministic, so every change comes from the app's recorded behaviour.
+
+Some agreement is expected by chance, because a detector uses some features for most apps. We estimate this \emph{chance level} by replacing $x^B$ with the rerun of a different test app with the same predicted class. If $r$ is the reappearance rate and $c$ the chance level, the agreement above chance is $(r-c)/(1-c)$.
+
+A second run here is an execution in \emph{another environment}. It is not an identical repeat, and Section~\ref{sec:threats} discusses what this means.
+
+\section{Method}\label{sec:method}
+\begin{figure}[!tb]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=2mm]},b/.style={draw=black!55,rounded corners=2pt,align=center,minimum height=11mm,inner sep=4pt,text width=27mm},o/.style={b,fill=black!6}]
+\node[b](a){Run A of a new app};
+\node[b,right=7mm of a](d){Detector and explainer:\\top-10 features};
+\node[b,right=7mm of d](p){Reappearance predictor:\\score per feature};
+\node[b,right=7mm of p](t){Keep features with score at least $\hat\lambda$};
+\node[o,below=9mm of t](r){Short list, or ``no reliable features''};
+\node[o,below=9mm of p](c){Apps with two runs:\\train, then set $\hat\lambda$};
+\draw[->](a)--(d);\draw[->](d)--(p);\draw[->](p)--(t);\draw[->](t)--(r);\draw[->](c)--(p);\draw[->](c.north east)--(t.south west);
+\end{tikzpicture}
+\caption{Rerun-calibrated explanations. Second runs are needed only to train the predictor and to set the limit, and optionally to train the detector (Section~\ref{sec:train}). A new app needs one run.}\label{fig:pipeline}
+\end{figure}
+
+Figure~\ref{fig:pipeline} gives an overview. The paired apps are split into four parts: one trains the detector, one trains a reappearance predictor, one calibrates a limit and one is for testing.
+
+\subsection{Predicting reappearance}
+For each app in the second part we explain run~A, take its top-10 features and label each one by whether it reappears in run~B. A gradient-boosted classifier learns this label from nine inputs: the identity of the feature, its value, the size of its attribution, its share of the total attribution, its rank, its sign, the detector's output for the app, the number of active features in the app, and the overall importance of the feature to the detector. All are available after one run. The output $s_{ij}$ scores how likely feature $j$ of app $i$ is to reappear.
+
+\subsection{Calibrating the limit}
+We report the features with $s_{ij}\ge\lambda$. Let $S_i(\lambda)$ be this set. The loss of app $i$ is the share of reported features that fail to reappear,
+\begin{equation}
+L_i(\lambda)=\frac{|\{j\in S_i(\lambda): j \text{ does not reappear}\}|}{\max(1,|S_i(\lambda)|)} .
+\end{equation}
+An empty list has zero loss, so the method may say nothing. $L_i$ is not monotone in $\lambda$, so we use $\tilde L_i(\lambda)=\max_{\lambda'\ge\lambda}L_i(\lambda')$. With $n$ calibration apps and target $\alpha=0.10$, conformal risk control \citep{crc} selects
+\begin{equation}
+\hat\lambda=\min\Bigl\{\lambda:\ \frac{\sum_{i=1}^{n}\tilde L_i(\lambda)+1}{n+1}\le\alpha\Bigr\}.
+\label{eq:crc}
+\end{equation}
+Algorithm~\ref{alg:cal} gives the procedure.
+
+\begin{algorithm}[t]
+\caption{Calibrating the limit $\hat\lambda$}\label{alg:cal}
+\begin{algorithmic}[1]
+\Require scores $s_{ij}$ and reappearance labels for $n$ calibration apps; target $\alpha$
+\State $\hat\lambda\gets\infty$;\quad $\tilde L_i\gets 0$ for all $i$
+\For{$\lambda$ in the 201 evenly spaced quantiles of the scores, from largest to smallest}
+\State $\tilde L_i\gets\max(\tilde L_i, L_i(\lambda))$ for all $i$
+\State \textbf{if} $(\sum_i\tilde L_i+1)/(n+1)>\alpha$ \textbf{then break}
+\State $\hat\lambda\gets\lambda$
+\EndFor
+\State \Return $\hat\lambda$
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{What is and is not guaranteed.}
+If calibration and test apps are exchangeable and the candidate limits are fixed in advance, Eq.~\eqref{eq:crc} bounds the \emph{average} loss over apps by $\alpha$. Four points limit this guarantee. First, it is an average and not a promise for each app. Second, silence counts as zero error, so we also report the error among the apps that received at least one feature. Third, we split by package name to keep related apps together, so exchangeability may not hold exactly. Fourth, our candidate limits are quantiles of the calibration scores and not a grid fixed beforehand. The finite-sample bound therefore does not apply exactly to this version, and we rely on its measured error. The next section removes the last two points.
+
+\subsection{A guarantee for the apps that are explained}\label{sec:ltt}
+In the final test we change three things. The candidate limits are fixed in advance at $0, 0.005,\dots,1$. The unit is the package: losses are averaged within a package, and packages are assigned to calibration and test at random. And we add a second guarantee, because a low average error can hide a high error among the apps that do get an explanation.
+
+Let $E_i(\lambda)$ be 1 if app $i$ receives at least one feature and 0 otherwise. We want $\mathbb{E}[L_i(\lambda)]/\mathbb{E}[E_i(\lambda)]\le\alpha$, which is the same as
+\begin{equation}
+\mathbb{E}\bigl[L_i(\lambda)+\alpha\,(1-E_i(\lambda))\bigr]\le\alpha .
+\label{eq:ltt}
+\end{equation}
+The quantity in brackets in Eq.~\eqref{eq:ltt} lies between 0 and 1. For each limit we test the hypothesis that its mean exceeds $\alpha$, using the betting test of \citet{betting} at level $\delta=0.10$. Limits are tried in an order learned from out-of-fold scores on the predictor's training apps, and testing stops at the first limit that is not rejected \citep{ltt}. We use the smallest limit that passed. If packages are independent draws from one population, the error among explained packages is then at most 10\% with probability at least 90\% over the calibration packages. If no limit passes, nothing is reported. As before, this does not hold under drift.
+
+\subsection{Keeping the limit current}\label{sec:rolling}
+Apps change over time. For a stream of new apps we rerun a random 20\% and recompute $\hat\lambda$ from the latest 100 rerun apps. The window starts with calibration apps from the old period, and each new rerun replaces the oldest entry. No malware label from the new period is needed. The detector and predictor are not updated. The bound does not hold under drift, so this version is justified only by its measured error.
+
+\subsection{Training a detector for repeatable explanations}\label{sec:train}
+The steps so far accept the detector as it is and hide what will not return. We also train a detector whose reasons return more often. For app $i$ with runs $x_i^A$, $x_i^B$ and label $y_i$ we minimise
+\begin{equation}
+\tfrac12\bigl[\ell(f(x_i^A),\tilde y_i^A)+\ell(f(x_i^B),\tilde y_i^B)\bigr]+w\Bigl(1-\cos\bigl(\phi(x_i^A)-\bar\phi_{y_i},\ \phi(x_i^B)-\bar\phi_{y_i}\bigr)\Bigr),
+\label{eq:match}
+\end{equation}
+In Eq.~\eqref{eq:match}, $\ell$ is the cross-entropy and $\phi$ the Integrated Gradients of the network, which can be differentiated with respect to its weights. $\bar\phi_{y}$ is the mean attribution of class $y$ in the batch. Subtracting it keeps the network from meeting the penalty with the same generic explanation for every app. The target $\tilde y$ is the average of the label and an out-of-fold LightGBM probability, which recovers part of the accuracy gap to LightGBM.
+
+The network takes standardised log counts and, for each call, an indicator of whether it was made. It is the average of five networks with hidden layers of 256 and 128 units, trained with a dropout rate of 0.3 and a penalty weight of $w=0.3$. Attributions are measured from the training mean, and those of calls that the app did not make are set to zero. The explanation therefore names only what the app did. At test time the detector needs one run.
+
+\section{Experimental design}\label{sec:design}
+\paragraph{Detectors and explainers.}
+Two detectors decide the outcomes: LightGBM \citep{lightgbm} explained by TreeSHAP \citep{treeshap}, and a neural network with two hidden layers (64 and 32 units) on standardised log counts, explained by Integrated Gradients \citep{ig} from the training mean. A random forest \citep{breiman}, trained in LightGBM's random-forest mode and explained by TreeSHAP, is reported as a further check with fewer seeds. Every detector is trained on \emph{both} runs of its training apps, so neither environment is new to it. On KronoDroid test apps, accuracy is 90.6\% in run~A and 87.3\% in run~B for LightGBM, and 89.5\% and 85.2\% for the neural network.
+
+\paragraph{Splits.}
+Apps are split 40/20/20/20 into the four parts of Section~\ref{sec:method}, by package name in KronoDroid and by category and family in CCCS. Each main test uses ten new random seeds, or five for the random forest; the descriptive breakdowns use five. The final test differs: the detector is trained on 60\% of the 18,294 confirmation apps dated 2008--2013 and the predictor on the other 40\%, and the unused apps of the same years are divided between calibration and test. Seeds reuse the same apps and are not independent samples, so we report means and ranges and compute no $p$-values from them.
+
+\paragraph{Simpler scores.}
+We compare the learned predictor with five scores, all calibrated on the same real reruns: the size of the attribution; stability under repeated synthetic noise; the rate at which the feature reappeared in the predictor-training apps; that rate multiplied by a power of the attribution size; and a logistic regression on rate, size and rank.
+
+\paragraph{Baselines for the trained detector.}
+The detector of Section~\ref{sec:train} is compared with the same network without the penalty; with the penalty applied to a noisy copy of run~A (strong jitter) instead of the real rerun; with a penalty on the cosine distance between the last hidden layers for the two runs, which adapts the embedding loss of \citet{kaya}; and with LightGBM. Each penalty uses the strength that worked best in development. In this comparison all detectors, including LightGBM, explain only calls that were made, so the figures differ from those in earlier sections. An app's \emph{features beyond chance} are its reported features that reappear, minus those that match another app's rerun.
+
+\paragraph{Synthetic noise.}
+We simulate reruns in four ways. \emph{Mild jitter} and \emph{strong jitter} multiply each count by log-normal noise with $\sigma=0.3$ and $\sigma=1.0$. \emph{Removal} sets 20\% of the active features to zero. \emph{Marginal} replaces 20\% of all features with values from other training apps. A \emph{mixture} of the four is added in Section~\ref{sec:synthetic}. Errors are always measured on real reruns.
+
+\paragraph{Criteria fixed in advance.}
+Before each test on held-out apps we wrote down the criteria, thresholds and possible outcomes, checked the code on pilot apps and recorded hashes of the scripts. Each test was then run once. These documents were not registered publicly, so we do not call the study preregistered. Table~\ref{tab:rules} lists the tests on held-out apps and what happened, including the failures. Appendix~\ref{app:dev} reports the development of the trained detector, which missed one of its own targets. The confirmation apps were used in more than one test, so only the first use is fully fresh. The breakdown in Section~\ref{sec:change} is descriptive and had no criteria, except for the check on correlated features.
+
+\begin{table}[!tb]
+\centering\tabsize
+\caption{Tests with criteria fixed in advance. The seeds show the order in which they were run. LGB: LightGBM; NN: neural network. The full criteria are in the code repository (see Data and code availability).}\label{tab:rules}
+\begin{tabular}{>{\raggedright\arraybackslash}p{30mm}>{\raggedright\arraybackslash}p{62mm}>{\raggedright\arraybackslash}p{50mm}}
+\toprule
+Test (seeds) & Main criteria & Outcome \\
+\midrule
+Method, LGB (100--109) & Error $\le10\%$; $\ge1.25\times$ the reappearing features of the best simple score, and more in $\ge9$ of 10 seeds; $\le10\%$ of apps with none & KronoDroid: passed. CCCS: \textbf{failed}; ahead in only 7 of 10 seeds \\ \addlinespace
+Noise calibration, LGB (100--109) & Error $\ge20\%$ on KronoDroid for each of four noise types & Met for all four \\ \addlinespace
+Method, NN (200--209) & As for LGB, with logistic regression added to the simple scores & \textbf{Coverage missed}: 15.4\% of apps with none. Other criteria met$^{a}$ \\ \addlinespace
+Noise calibration, NN (200--209) & As for LGB & Met for all four \\ \addlinespace
+Influence (200--209) & Reported features have $\ge0.5\times$ the influence of equally many top features in run~A and $\ge1\times$ in run~B & NN passed. LGB \textbf{failed} in run~A ($0.48\times$) \\ \addlinespace
+Newer apps (300--309) & Error $\le10\%$ with reruns where a fixed limit exceeds it; worst fifth of the stream $\le15\%$; $\le20\%$ of apps with none & \textbf{Coverage missed}: 36\% and 38\% with none. Other criteria met$^{a}$ \\ \addlinespace
+Synthetic only (400--409) & Error $\ge20\%$; training on real reruns gives $\ge1.25\times$ the features & Met for all five sources, both detectors \\ \addlinespace
+Correlated features (600--609) & Reappearance $\le60\%$ and $\ge20$ points below mild jitter; error $\le10\%$; $\ge1.5\times$ logistic regression & Met for both detectors \\ \addlinespace
+Guarantee (700--709) & Average error and error among explained packages $\le10\%$, the latter above 10\% in $\le10\%$ of splits; $\le50\%$ of packages with none; $\ge1.5\times$ logistic regression & Met for both detectors \\ \addlinespace
+Number of pairs (700--709) & With 500 pairs: average error $\le10\%$, $\ge1.25\times$ logistic regression, $\ge70\%$ of the features obtained with 2,000 & Met for both detectors \\ \addlinespace
+Trained detector (800--809) & Accuracy at most 3.0 points below LightGBM$^{b}$ and 1.0 below no matching; agreement above chance $\ge0.10$ higher than no matching and $\ge0.05$ higher than the best alternative; $\ge1.25\times$ the features beyond chance; error $\le10\%$ & All met \\
+\bottomrule
+\multicolumn{3}{p{147mm}}{$^{a}$ A ``lower coverage'' outcome, with up to 30\% and 40\% of apps with none, was defined before these tests, after pilot results suggested that the stricter limit would be missed. Both results fall within it.} \\
+\multicolumn{3}{p{147mm}}{$^{b}$ The development target was 1.0 point and was missed. The limit of 3.0 was set after that and before the final test. The observed 1.3 points would also miss 1.0.}
+\end{tabular}
+\end{table}
+
+\section{Results}\label{sec:results}
+\subsection{Explanations change across real reruns}\label{sec:change}
+\begin{figure}[!tb]
+\centering\includegraphics[width=.8\linewidth]{real_vs_synthetic.pdf}
+\caption{Share of an app's top-10 features that reappear, KronoDroid. The chance level uses another app's rerun with the same predicted class; it was not computed for the random forest.}\label{fig:real}
+\end{figure}
+Under real reruns, 45\%, 36\% and 50\% of the top-10 features reappear for LightGBM, the neural network and the random forest (Figure~\ref{fig:real}). Under mild jitter the figures are 81\%, 84\% and 83\%. A stability test based on that noise would call these explanations stable. The verdict itself changes far less often than its reasons: the predicted class differs between runs for 12\% of apps with LightGBM and 15\% with the neural network.
+
+Part of the remaining agreement is chance. Another app's rerun matches 28\% (LightGBM) and 21\% (neural network) of the features, so the agreement above chance is 0.23 and 0.21.
+
+\paragraph{Why features disappear.}
+Most lost features have not vanished from the app's behaviour. For LightGBM, 63\% of the features that fail to reappear were active in both runs with a different count, 11\% were used only in run~A, 15\% only in run~B, and 11\% had the same value in both. In that last case the feature lost its place because other features changed. For the neural network the shares are 47\%, 12\%, 25\% and 17\%.
+
+The outcome depends strongly on the feature (Figure~\ref{fig:features}). With LightGBM, \texttt{fsync} reappears in 88\% of cases and \texttt{clock\_gettime} in 8\%. The second is used by 99\% of apps on the device and 44\% on the emulator, in line with the global finding of \citet{crossdevice}. Malware families differ less: from 43\% to 57\% among the 11 families with at least 100 test apps.
+
+\begin{figure}[!tb]
+\centering\includegraphics[width=.92\linewidth]{feature_reappearance.pdf}
+\caption{The 20 features that appear most often in top-10 lists. (a) How often each reappears in the rerun. (b) Share of apps that use the call in each environment.}\label{fig:features}
+\end{figure}
+
+\paragraph{Is it only the environment, or correlated features?}
+Table~\ref{tab:robust} repeats the measurement with fewer features. Dropping the calls whose use differs by more than 20 percentage points between environments, together with the total count, raises reappearance only to 49\% and 40\%. Aligning the emulator's counts with the device's as well gives 53\% and 41\%. A much stricter filter reaches 72\% and 62\%, but with 54 features left the chance level rises to 63\% and 54\%, and the agreement above chance does not improve.
+
+Correlated features can trade places in an explanation, and \citet{crossdevice} removed them because they can distort importance scores. Doing the same leaves reappearance at 45\% and 39\%, about the same as after removing 15 features at random. A stricter filter on rank correlation raises it to 56\% and 46\%. Under that filter, slightly less than half of the LightGBM top 10 changes. Across all filters the agreement above chance stays between 0.18 and 0.25.
+
+\begin{table}[!tb]
+\centering\tabsize
+\caption{Reappearance (\%) with restricted feature sets, KronoDroid. Rerun: real rerun; Jitter: mild synthetic noise; Above: agreement above chance, where 1 is perfect. The chance level was not computed for the aligned settings.}\label{tab:robust}
+\input{tables/robust}
+\end{table}
+
+\subsection{Synthetic noise cannot replace real reruns}\label{sec:synthetic}
+Suppose an analyst ranks features by attribution size and uses noise, not real reruns, to set the limit. Figure~\ref{fig:noise} shows the error on real reruns when the target is 10\%. It ranges from 21\% to 48\% for LightGBM, from 25\% to 58\% for the neural network and from 17\% to 38\% for the random forest. Every type of noise misses the target, and mild jitter is the worst.
+
+\begin{figure}[!tb]
+\centering\includegraphics[width=.8\linewidth]{noise_calibration.pdf}
+\caption{Error on real reruns when features are ranked by attribution size and the limit is set on synthetic noise. Markers: mean over seeds; bars: range over seeds.}\label{fig:noise}
+\end{figure}
+
+A learned predictor might use noise better. Table~\ref{tab:sources} separates the two steps in which reruns are used. When noise replaces them in both, the error is 30--50\% for LightGBM and 35--59\% for the neural network. When noise is used only for training and the limit is set on real reruns, the error is controlled, but the method reports 2.6 to 4.0 times fewer reappearing features with LightGBM and 7.6 to 18.5 times fewer with the neural network. The noise we tried therefore teaches the predictor a poor ranking.
+
+The third combination shows that the problem is not simply that noise is too weak. A predictor trained on real reruns but calibrated on noise has an error anywhere from 1\% to 14\%, depending on the noise. Some noise types are too lenient and others far too strict, and without real reruns there is no way to know which. These results cover five noise sources at fixed strengths. Noise fitted to real differences between runs might do better, but fitting it would need real reruns.
+
+\begin{table}[!tb]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Error (\%) on real reruns by the source used to train and to calibrate the predictor; the target is 10\%. The last block shows how many times fewer reappearing features are reported when only the training uses noise. LGB: LightGBM; NN: neural network; RF: random forest (five seeds).}\label{tab:sources}
+\input{tables/sources}
+\end{table}
+
+\subsection{The method on apps from the same period}\label{sec:period}
+In the first confirmation test with LightGBM, the error was 8.2\%, with no seed above 8.7\%. The method reported 2.1 reappearing features per app and gave no features for 2.8\% of apps. Table~\ref{tab:period} shows the follow-up test with all three detectors. The error is 8.3--8.5\% on average and 8.3--10.0\% among explained apps. The method finds 2.7, 2.4 and 2.1 times as many reappearing features as logistic regression, the best simple score. The neural network gets less: 15.4\% of its apps receive no features, above our 10\% limit for full coverage.
+
+Ranking by attribution size fails even when it is calibrated on real reruns. For LightGBM it can meet the target only by reporting almost nothing. The size of an attribution says little about whether it will be there next time.
+
+\begin{table}[!tb]
+\centering\tabsize
+\caption{Selecting features that reappear, KronoDroid, target error 10\%. All scores are calibrated on the same real reruns. Error: mean share of reported features that fail to reappear, with empty lists counted as zero. Error among active features is pooled over features with a non-zero count. All values in \% except features per app.}\label{tab:period}
+\input{tables/same_period}
+\end{table}
+
+\paragraph{Are the reported features specific to the app?}
+Partly. Reported features reappear 92\% (LightGBM) and 90\% (neural network) of the time, but their chance level is also higher, at 57\% and 41\%, against 28\% and 21\% for the whole top 10. Some of the gain thus comes from choosing features that the detector uses for many apps. Agreement above chance still rises from 0.23 to 0.81 and from 0.21 to 0.83. About half of the reported features, 53\% and 42\%, are calls that the app did \emph{not} make. Such a feature is a valid reason for the detector, but tells the analyst less about what the app did. Among reported features that were active, 93\% and 91\% reappear, against a chance level of 39\% for both.
+
+\subsection{Do the reported features matter to the detector?}\label{sec:influence}
+A stable feature is of little use if it does not influence the verdict. For each explained app with $n$ reported features, we replace those features with values from random training apps and measure the change in the log-odds of the predicted class. We then do the same with other sets of $n$ features (Table~\ref{tab:influence}).
+
+Reported features have 4 to 8 times the influence of random features from outside the top 10. In the rerun they matter slightly more than the $n$ features that ranked highest in run~A (1.06 to 1.16 times). In the explained run they matter less: 0.48, 0.70 and 0.78 times. This is the price of stability. For LightGBM it is just below the limit of 0.50 that we had set, so that criterion failed. The short list describes what will still drive the detector next time, not everything that drove it this time.
+
+\begin{table}[!tb]
+\centering\tabsize
+\caption{Influence of the $n$ reported features relative to other sets of $n$ features (ratio of mean effects), KronoDroid. The last row uses apps with at least $n$ dropped features.}\label{tab:influence}
+\input{tables/influence}
+\end{table}
+
+\subsection{Error among explained apps, and the number of apps run twice}\label{sec:guarantee}
+The final test used 6,223 apps that had not been used before. Table~\ref{tab:guarantee} gives the results over 200 random divisions into calibration and test packages for each of ten seeds.
+
+Controlling the average is enough for LightGBM, where the error among explained packages is 8.7\%. It is not enough for the neural network, where that error is 12.2\%. The second guarantee brings it to 7.8\%, and to 8.5\% for LightGBM. It exceeds 10\% in about 3\% of divisions for both, where up to 10\% are allowed. For LightGBM this costs almost nothing. For the neural network, 47\% of packages receive no features, just inside the limit of 50\% we had set.
+
+\begin{table}[!tb]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Two guarantees at 10\%, final test. Splits above 10\%: share of divisions in which the error among explained packages exceeds 10\%. Values are averaged over packages, in \% except features per app.}\label{tab:guarantee}
+\input{tables/guarantee}
+\end{table}
+
+\paragraph{How many apps must be run twice?}
+Here the detector sees each training app in only one environment (half of the packages in each), so pairs are needed only for the selector. With 500 pairs, half to train the predictor and half to calibrate, the average error is 8.1\% (LightGBM) and 8.3\% (neural network). This gives 82\% and 84\% of the reappearing features obtained with 2,000 pairs, and 1.4 and 1.6 times those of logistic regression (Figure~\ref{fig:pairs}). The stricter guarantee needs far more: with 500 pairs it leaves 88\% and 73\% of packages without features, and with 2,000 still 36\% and 35\%.
+
+\begin{figure}[!tb]
+\centering\includegraphics[width=.92\linewidth]{pairs_needed.pdf}
+\caption{Reappearing features reported per app by the number of apps executed twice, for the two guarantees, final test. The detector itself uses no pairs.}\label{fig:pairs}
+\end{figure}
+
+\subsection{A detector trained for repeatable explanations}\label{sec:stable}
+\textbf{Matching explanations across real runs makes them more repeatable, at a cost in accuracy and in influence.} Table~\ref{tab:detector} compares the detectors on these unused apps. Brackets give 95\% intervals from resampling test packages; they do not cover the choice of training apps.
+
+Without matching, 42\% of the network's top-10 features reappear; with it, 57\%. Part of this is chance, which rises from 24\% to 29\% because explanations also become somewhat more alike across apps. Above chance, agreement rises from 0.23 to 0.39, a gain of 0.16 [0.15, 0.17] seen in all ten seeds. After selection at the 10\% target, each app has 1.78 features beyond chance, 1.63 [1.60, 1.66] times as many as without matching and 2.45 [2.38, 2.51] times as many as LightGBM. Only 5\% of apps receive no features, against 12\% and 15\%.
+
+\begin{table}[!tb]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Detectors trained with and without matching, final test, means over ten seeds. All explain only calls that the app made. The last row is the proposed detector. Accuracy is the mean of the two runs. Above: agreement above chance. Features beyond chance are per app. Influence: effect of replacing the top 10, relative to replacing all features. Values in \% except Above, Features and Influence.}\label{tab:detector}
+\input{tables/detector}
+\end{table}
+
+\paragraph{Does the real second run matter?}
+Yes. The same penalty applied to noisy copies gives \emph{less} agreement than no penalty at all (0.19 against 0.23). Learning to resist this noise did not teach the network to resist a rerun. Matching hidden layers on the real pairs helps, but less: agreement is 0.26, and matching explanations gives 1.39 [1.36, 1.41] times as many features beyond chance.
+
+\paragraph{What it costs.}
+Accuracy is 90.4\%, which is 1.3 points [1.0, 1.6] below LightGBM and 0.6 points [0.4, 0.7] below the same network without matching. The top-10 features also matter less to the output. Replacing them has 0.68 of the effect of replacing all features, against 0.83 without matching and 0.82 for LightGBM. A top-10 list from this detector thus tells less of the whole story. Whether this trade-off is worthwhile depends on how the explanations are used.
+
+\paragraph{When it may not work.}
+The gain depends on the data. In a rehearsal on pilot apps with 5,632 training apps instead of 18,294, the detector missed four of the five criteria (Appendix~\ref{app:dev}). Many paired apps seem to be needed, although those apps also differed in other ways.
+
+\subsection{A second dataset: malware before and after a reboot}\label{sec:cccs}
+CCCS is a different case. Both runs use an emulated environment, the features are API calls, and 83\% of the LightGBM top 10 reappear without any selection. The error is controlled (7.8\% for LightGBM, 7.4\% for the neural network), but there is less to gain. For LightGBM the method reports 1.35 times as many reappearing features as the simple score chosen by our rule and is ahead in only 7 of 10 seeds, so it \emph{failed} our criterion. Synthetic calibration does little harm here: its error ranges from 3\% to 13\% for LightGBM. Detection is also weak in this setting, with 47\% accuracy over 12 categories when whole families are held out. We conclude that the method is worth its cost when reruns change the explanation a lot, and that a small set of paired runs should be used to find out. Table~\ref{tab:cccs} gives the details.
+
+\begin{table}[!tb]
+\centering\tabsize
+\caption{Selecting features that reappear, CCCS, target error 10\%. LightGBM: first confirmation test (seeds 100--109); neural network: follow-up test, reported only (seeds 200--209). Values in \% except features per app.}\label{tab:cccs}
+\input{tables/cccs}
+\end{table}
+
+\subsection{Newer apps}\label{sec:newer}
+\textbf{Recalibration controls the average error on newer apps, but mostly by explaining fewer of them.} We trained on 18,294 apps dated 2008--2013 and tested on 2,343 sealed apps dated 2014--2020, in date order. Dates are the last modification dates found inside the app, which \citet{crossdevice} found more useful over time than the date an app was first seen. The stream also differs in composition: 86\% of it is malware, against 25\% of the training period.
+
+With a fixed limit the error is 14--15\% (Table~\ref{tab:newer}). With 20\% random reruns it falls to 8.8\% for LightGBM (95\% interval from resampling packages: 8.1--9.7\%) and 8.3\% for the neural network (7.6--9.0\%). It was lower than with the fixed limit in every seed. The learned predictor still reports 2.0 and 2.6 times as many reappearing features as the best simple score with the same reruns.
+
+The cost is coverage. No features are reported for 36\% and 38\% of apps. Among the apps that do get features the error is 13.8\% and 13.3\%, above the target and only slightly better than with the fixed limit (15.5\% and 16.2\%). We had not fixed this last measure in advance, but it is the one an analyst experiences. For LightGBM, the error among active features is 12.6\%, which we do not regard as controlled.
+
+\begin{table}[!tb]
+\centering\tabsize
+\caption{Newer apps (2014--2020), target error 10\%. Rolling: the limit is recomputed from 20\% random reruns. Each block ends with the best simple score under the same reruns. Results cover only apps that were not rerun. Values in \% except features per app.}\label{tab:newer}
+\input{tables/newer}
+\end{table}
+
+Figure~\ref{fig:newer} shows that the averages hide a break. Up to 2016 the error among explained apps stays between 9\% and 14\%. In 2017 it jumps to about 50\%, and the rolling limit does not react in time: the average error that year is 29\%. From 2018 the limit becomes so strict that 78--92\% of apps get no features. In those years, the low average error comes mostly from reporting nothing. Others report changes in the same period: \citet{crossdevice} saw detection worsen from the second half of 2016 on this dataset, and \citet{lamda} found shifts in SHAP explanations around 2017 in a different Android collection.
+
+\begin{figure}[!tb]
+\centering\includegraphics[width=.92\linewidth]{newer_apps.pdf}
+\caption{Newer apps by year. Top: error, with the 10\% target dashed. Bottom: share of apps for which no features are reported.}\label{fig:newer}
+\end{figure}
+
+\section{Discussion}\label{sec:discussion}
+\paragraph{What this means for practice.}
+A top-10 list from one execution should not be read as a description of the app. If the goal is a rule or a report that must hold when the sample is run elsewhere, much of the list will not survive. A team that can run some of its samples twice can train a selector on those pairs and show its analysts the features that are likely to persist. About 500 such pairs were enough for the average target. With thousands of pairs, a team can also train the detector itself to give more repeatable reasons, if it can accept a small loss of accuracy. When the method reports nothing, the sensible response is a second run, not a lower limit. The full list remains useful for one question: why the detector gave this verdict on this trace.
+
+\paragraph{What this means for evaluation.}
+Stability scores from synthetic noise should not be presented as evidence about real variation unless they have been checked against it. In our main dataset they were too optimistic, and the size of the error depended on the noise. Chance levels matter as well: a filter that raised agreement from 45\% to 72\% had added almost nothing above chance.
+
+\paragraph{When to update.}
+Moving the limit can handle a moderate change, but not a sudden break. Once the predictor no longer separates features that persist from those that do not, moving the limit can only make the method report less. The share of apps without features is thus a useful warning sign: when it rises sharply, the predictor, and probably the detector, should be retrained on recent pairs. We did not test such retraining on the sealed apps.
+
+\section{Limitations}\label{sec:threats}
+\paragraph{The second run is in another environment.}
+KronoDroid compares a real device with an emulator. Our results combine the variation between executions with the difference between environments and cannot separate the two. Removing device-specific calls and aligning counts changes the result little, and the detectors were trained on data from both environments, so the effect is not simply a model applied to an unknown platform. Only repeated runs of the same app in one environment would isolate the first part. \citet{kaya} report that traces of the same malware family from one sandbox are mostly very similar, so explanations may change much less in an exact repeat than they do here. The two environments also use different processors, ARM and x86. The trained detector has the same limit: it may have learned to ignore what differs between the two environments, not chance variation between runs. We have set aside 2,030 unopened apps for a study with repeated runs. In CCCS, where both runs use an emulated environment, explanations change much less, though features, task and dataset differ too.
+
+\paragraph{How the traces were recorded.}
+KronoDroid started each app with the monkey tool and recorded the system calls of its main process with strace for up to 60 seconds \citep{kronodroid}. The tracer attaches to a running process, and \citet{crossbench} note that it can attach after a variable delay and miss early calls. If this happened, part of the change between runs is due to measurement and not to the app.
+
+\paragraph{Evidence from mainly one dataset.}
+The main results rest on KronoDroid. The advantage of the method was not confirmed on CCCS. The confirmation apps were reused in later tests, and the criteria for those tests were written with knowledge of earlier results.
+
+\paragraph{The final test covers one period.}
+The stronger guarantee, the number of pairs and the trained detector were tested only on apps from 2008--2013, the years of the training apps. We do not know how the trained detector behaves on newer apps. Given the results in Section~\ref{sec:newer}, its gains should not be assumed to last. Its accuracy limit was set after development had shown the cost.
+
+\paragraph{Dates and composition.}
+App dates can be wrong or faked. The sealed stream mixes newer apps with a much larger share of malware, so its effects cannot be attributed to time alone. We also assume that rerun results arrive at once.
+
+\paragraph{Reappearing does not mean correct.}
+A feature can reappear and still be a poor description of malicious behaviour. Our influence test replaces features with values from other apps and can create unrealistic inputs. Results are limited to a list length of ten, two explainers and count features. Agreement between two runs can also be raised by making explanations generic; we subtract the chance level for this reason, but it is only one way to measure it.
+
+\section{Conclusion}\label{sec:conclusion}
+When the same Android app is executed again in another environment, over half of a detector's main reasons typically change, while mild synthetic noise suggests that most would survive. Learning from real pairs of executions makes it possible to report the few features that are likely to return, with a controlled error for apps from the same period. The same pairs can train a detector whose reasons return more often, for a small loss of accuracy and of influence on the output. Synthetic noise did neither job. The method cannot keep up with a changing app population: for newer apps it keeps the error down mainly by saying less. We suggest that explanations of behavioural detectors be tested, calibrated and, where enough pairs exist, trained on real re-executions.
+
+\appendix
+\section{Earlier results that led to this study}\label{app:earlier}
+This study replaced an earlier plan, and we report why. We first asked whether some feature types, such as permissions or system calls, give more stable explanations than others under synthetic perturbation. In a test with criteria fixed in advance, the ranking of system calls and permissions in KronoDroid reversed under many of the perturbations tried, and the planned claim was dropped. A second test asked whether comparing perturbations at equal change of the detector's output would remove the disagreement. That claim was rejected. These outcomes made us look for real second executions. The tests used samples from the same source datasets as the present study.
+
+During development on pilot apps we also tried to choose subsets that keep more of the detector's influence, and to retrain the predictor on new reruns. Neither gave a clear gain, and both were dropped before the sealed test.
+
+\section{Development of the trained detector}\label{app:dev}
+The detector of Section~\ref{sec:train} was developed on pilot apps. We report the steps that did not work, because they affect how the final result should be read.
+
+\emph{First trial.} Four ways of using the rerun were compared with ordinary training. Matching attributions with the cosine passed the criteria set beforehand. A contrastive loss, which we had expected to be best, failed, as did matching the output and swapping values between runs.
+
+\emph{Change of target.} We then planned to measure attributions from an empty trace. Development runs showed that this gave generic explanations: 53\% of the reasons matched another app's rerun, and the targets would have been missed. We changed to the training mean with calls not made set to zero, without changing the thresholds, before any run on the seeds used for judging.
+
+\emph{Missed target.} One version was then frozen and run once on ten new seeds of the pilot apps. It met four of five targets. Agreement above chance rose from 0.28 to 0.40, but accuracy was 1.8 points below LightGBM, where at most 1.0 was allowed. We kept the version and set the limit for the final test at 3.0 points, so the claim tested there is a trade-off and not an equal detector.
+
+\emph{Rehearsals.} Before the final test the unchanged version was run with four seeds on apps of 2008--2013 that had already been used. With 12,194 training apps it met all criteria: agreement $+0.14$, features beyond chance $1.39\times$, accuracy 1.6 points below LightGBM. With 5,632 pilot apps it missed four of the five: agreement $+0.08$, $1.20\times$, accuracy 3.9 points below. There it also had no advantage over matching hidden layers after selection ($0.97\times$).
+
+\section*{Data and code availability}
+The KronoDroid \citep{kronodroid} and CCCS-CIC-AndMal-2020 \citep{didroid,entroplyzer} datasets are available from their providers. The code, the criteria written before each test with their logs, and the per-seed results are available at \url{https://github.com/motiurinfo/ream-reappearing}. The repository does not contain the original datasets.
+
+\printcredits
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the authors used Claude (Anthropic) to help plan the analyses, write and run the analysis code, search and check the literature, and draft and edit the text. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+
+\bibliographystyle{cas-model2-names}
+\bibliography{references}
+\end{document}

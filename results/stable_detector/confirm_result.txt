@@ -1,0 +1,16 @@
+            acc  reappear  chance  above   good  beyond  error  empty  influence
+match                                                                           
+LightGBM  0.917     0.355   0.222  0.171  1.451   0.727  0.087  0.150      0.822
+none      0.910     0.416   0.237  0.234  2.002   1.092  0.087  0.116      0.831
+rerun     0.904     0.568   0.290  0.393  3.443   1.777  0.083  0.050      0.682
+noise     0.904     0.357   0.206  0.190  1.843   0.971  0.087  0.186      0.713
+embed     0.906     0.441   0.246  0.259  2.426   1.280  0.085  0.080      0.851
+
+S1 accuracy vs LightGBM -1.31 [-1.581 -1.028], vs none -0.57 [-0.744 -0.403]: True
+S2 agreement vs none +0.159 [0.154 0.165], higher in 10/10: True
+S3 vs embed +0.133 [0.128 0.139]: True
+S4 features beyond chance 1.63x [1.597 1.659], error 0.083: True
+S5 intervals: True
+separate: features vs embed 1.39x [1.363 1.414], higher in 10/10: may be claimed
+reported: features vs LightGBM 2.45x [2.383 2.505]
+VERDICT: CONFIRMED

@@ -1,0 +1,29 @@
+dataset,A,B,k,control,legacy,matched_A,matched_tie,matched_B,reseed,reversal_matched,reversal_legacy,verdict
+krono_real,K1_Syscall,K2_Perm,10,False,1,9,5,14,-1,True,True,REVERSAL
+krono_real,K1_Syscall,K2_Perm,5,False,1,11,6,11,-1,True,True,REVERSAL
+krono_real,K1_Syscall,K1_Syscall_bin,10,True,1,21,0,7,-1,True,True,REVERSAL
+krono_real,K1_Syscall,K1_Syscall_bin,5,True,1,12,9,7,-1,True,True,REVERSAL
+krono_real,K2_Perm,K1_Syscall_bin,10,True,1,25,3,0,1,False,False,VANISHES
+krono_real,K2_Perm,K1_Syscall_bin,5,True,0,15,9,4,0,True,False,REVERSAL
+krono_emu,K1_Syscall,K2_Perm,10,False,1,12,3,13,-1,True,True,REVERSAL
+krono_emu,K1_Syscall,K2_Perm,5,False,1,15,1,12,-1,True,True,REVERSAL
+krono_emu,K1_Syscall,K1_Syscall_bin,10,True,1,21,0,7,-1,True,True,REVERSAL
+krono_emu,K1_Syscall,K1_Syscall_bin,5,True,1,21,1,6,-1,True,True,REVERSAL
+krono_emu,K2_Perm,K1_Syscall_bin,10,True,1,18,5,5,1,True,True,REVERSAL
+krono_emu,K2_Perm,K1_Syscall_bin,5,True,1,15,1,12,1,True,True,REVERSAL
+maldroid,M1,M2,10,False,-1,0,9,19,0,False,False,VANISHES
+maldroid,M1,M2,5,False,0,0,9,19,-1,False,False,NO LEGACY EFFECT
+maldroid,M1,M3,10,False,0,0,0,28,0,False,False,NO LEGACY EFFECT
+maldroid,M1,M3,5,False,0,0,0,28,0,False,False,NO LEGACY EFFECT
+maldroid,M1,M1_bin,10,True,1,14,8,6,0,True,True,REVERSAL
+maldroid,M1,M1_bin,5,True,1,15,13,0,0,False,False,VANISHES
+maldroid,M2,M3,10,False,0,0,1,27,0,False,False,NO LEGACY EFFECT
+maldroid,M2,M3,5,False,0,0,0,28,0,False,False,NO LEGACY EFFECT
+maldroid,M2,M1_bin,10,True,1,24,4,0,0,False,False,VANISHES
+maldroid,M2,M1_bin,5,True,1,25,3,0,0,False,False,VANISHES
+maldroid,M3,M1_bin,10,True,1,28,0,0,0,False,False,ROBUST
+maldroid,M3,M1_bin,5,True,1,28,0,0,0,False,False,ROBUST
+cccs,D1_API,D2_Memory,10,False,1,28,0,0,1,False,False,ROBUST
+cccs,D1_API,D2_Memory,5,False,1,28,0,0,0,False,False,ROBUST
+cccs,D1_API,D3_NetSys,5,False,1,26,2,0,0,False,False,VANISHES
+cccs,D2_Memory,D3_NetSys,5,False,1,15,5,8,1,True,True,REVERSAL

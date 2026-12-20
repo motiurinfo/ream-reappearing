@@ -1,0 +1,15 @@
+\begin{tabular}{lllrrrrr}
+\toprule
+Detector & Guarantee & Score & Error & \makecell[r]{Error,\\explained} & \makecell[r]{Splits\\above 10\%} & \makecell[r]{Reappearing\\features / app} & \makecell[r]{Packages with\\none (\%)} \\
+\midrule
+LightGBM & Average & Proposed & 8.4 & 8.7 & 1.1 & 1.84 & 3.2 \\
+ &  & Logistic regression & 9.2 & 10.2 & 58.0 & 0.93 & 9.4 \\
+ & Explained apps & Proposed & 8.1 & 8.5 & 3.1 & 1.81 & 5.6 \\
+ &  & Logistic regression & 1.7 & 7.7 & 1.1 & 0.23 & 80.5 \\
+\midrule
+Neural network & Average & Proposed & 8.8 & 12.2 & 89.8 & 1.21 & 26.3 \\
+ &  & Logistic regression & 9.2 & 17.4 & 99.5 & 0.58 & 44.1 \\
+ & Explained apps & Proposed & 4.4 & 7.8 & 2.9 & 0.84 & 47.0 \\
+ &  & Logistic regression & 1.3 & 6.8 & 3.5 & 0.17 & 83.5 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,63 @@
+
+=== lgbm === seeds 10, accuracy on stream 0.738, top-10 reappearing 0.496
+ A1 True: adaptive 0.088, max 0.111
+ A2 True: fixed 0.147, adaptive lower in 10/10
+ A3 True: worst fifth 0.136 (fixed 0.191)
+ A4 False: good 1.37, empty 0.358
+ T1: PASS WITH LOWER COVERAGE
+ T2: True vs logistic 2.02x, ahead 10/10
+ active-feature error 0.126 -> NOT controlled, must be stated
+ adaptive 95% package interval 0.081-0.097
+ fixed 95% package interval 0.138-0.158
+                          risk  worst_fifth   good   size  empty  act_risk  risk_malware  risk_benign  risk_correct
+method                                                                                                             
+feat-rate                0.052        0.102  0.407  0.478  0.631     0.129         0.055        0.032         0.044
+fixed                    0.147        0.191  2.184  2.598  0.045     0.148         0.146        0.157         0.122
+learned                  0.088        0.136  1.371  1.584  0.358     0.126         0.093        0.056         0.084
+learned 10% reruns       0.095        0.140  1.483  1.723  0.310     0.133         0.099        0.069         0.090
+learned new reruns only  0.107        0.155  1.543  1.802  0.249     0.136         0.110        0.089         0.095
+learned window 200       0.098        0.144  1.505  1.750  0.291     0.133         0.103        0.070         0.091
+learned window 50        0.085        0.119  1.350  1.546  0.365     0.113         0.085        0.083         0.074
+logistic                 0.103        0.153  0.678  0.810  0.344     0.138         0.104        0.094         0.065
+magnitude                0.066        0.128  0.002  0.067  0.933     0.977         0.076        0.002         0.088
+rate*mag                 0.089        0.145  0.431  0.561  0.610     0.342         0.098        0.029         0.097
+                 2014   2015   2016   2017   2018   2019   2020
+adaptive risk   0.087  0.077  0.059  0.288  0.035  0.044  0.081
+adaptive empty  0.157  0.363  0.382  0.455  0.908  0.920  0.839
+fixed risk      0.121  0.142  0.090  0.366  0.124  0.178  0.404
+fixed empty     0.045  0.042  0.021  0.021  0.090  0.051  0.015
+ kept vs random / top / dropped: {'A': (4.31, 0.29, 0.4), 'B': (7.12, 1.28, 3.73)}
+ per seed adaptive [0.095, 0.087, 0.111, 0.103, 0.069, 0.079, 0.077, 0.097, 0.081, 0.083] fixed [0.138, 0.136, 0.168, 0.157, 0.159, 0.151, 0.117, 0.144, 0.15, 0.155] empty [0.31, 0.29, 0.33, 0.4, 0.44, 0.4, 0.3, 0.29, 0.43, 0.4]
+
+=== mlp === seeds 10, accuracy on stream 0.720, top-10 reappearing 0.440
+ A1 True: adaptive 0.083, max 0.104
+ A2 True: fixed 0.140, adaptive lower in 10/10
+ A3 True: worst fifth 0.142 (fixed 0.209)
+ A4 False: good 1.40, empty 0.376
+ T1: PASS WITH LOWER COVERAGE
+ T2: True vs rate*mag 2.61x, ahead 10/10
+ active-feature error 0.118 -> may be claimed
+ adaptive 95% package interval 0.076-0.090
+ fixed 95% package interval 0.132-0.149
+                          risk  worst_fifth   good   size  empty  act_risk  risk_malware  risk_benign  risk_correct
+method                                                                                                             
+feat-rate                0.040        0.093  0.214  0.268  0.797     0.195         0.043        0.020         0.045
+fixed                    0.140        0.209  2.031  2.412  0.132     0.153         0.144        0.120         0.143
+learned                  0.083        0.142  1.395  1.588  0.376     0.118         0.090        0.037         0.091
+learned 10% reruns       0.095        0.143  1.509  1.736  0.324     0.129         0.102        0.047         0.104
+learned new reruns only  0.096        0.153  1.523  1.750  0.287     0.129         0.102        0.056         0.103
+learned window 200       0.095        0.149  1.511  1.739  0.314     0.129         0.102        0.050         0.104
+learned window 50        0.077        0.117  1.359  1.529  0.378     0.108         0.078        0.066         0.080
+logistic                 0.084        0.144  0.469  0.600  0.573     0.188         0.088        0.056         0.091
+magnitude                0.080        0.130  0.274  0.398  0.761     0.352         0.086        0.038         0.090
+rate*mag                 0.084        0.143  0.534  0.670  0.529     0.179         0.089        0.059         0.091
+                 2014   2015   2016   2017   2018   2019   2020
+adaptive risk   0.078  0.072  0.079  0.288  0.036  0.034  0.020
+adaptive empty  0.195  0.380  0.423  0.404  0.892  0.867  0.783
+fixed risk      0.121  0.133  0.142  0.366  0.112  0.135  0.141
+fixed empty     0.083  0.161  0.234  0.126  0.150  0.230  0.381
+ kept vs random / top / dropped: {'A': (8.0, 0.9, 1.47), 'B': (5.82, 1.28, 3.42)}
+ per seed adaptive [0.079, 0.085, 0.087, 0.067, 0.074, 0.066, 0.082, 0.095, 0.087, 0.104] fixed [0.143, 0.123, 0.167, 0.127, 0.13, 0.133, 0.14, 0.133, 0.171, 0.135] empty [0.3, 0.24, 0.36, 0.49, 0.5, 0.43, 0.33, 0.37, 0.45, 0.31]
+
+T1 VERDICT: CONFIRMED {'lgbm': True, 'mlp': True} 
+T2 VERDICT: BOTH DETECTORS {'lgbm': True, 'mlp': True}

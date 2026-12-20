@@ -1,0 +1,15 @@
+# LaTeX build files (main.pdf and main.bbl are kept on purpose)
+*.aux
+*.log
+*.out
+*.blg
+*.abs
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.bcf
+*.run.xml
+*.600gf
+*.600pk
+*.tfm

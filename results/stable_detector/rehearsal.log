@@ -1,0 +1,42 @@
+used 12194 training apps, 6100 evaluation apps, 5878 packages
+40 157s
+41 145s
+42 144s
+43 144s
+            acc  reappear  chance  above   good  beyond  error  empty  influence
+match                                                                           
+LightGBM  0.909     0.355   0.224  0.169  1.538   0.708  0.087  0.156      0.827
+none      0.899     0.410   0.223  0.241  2.086   1.120  0.091  0.099      0.880
+rerun     0.893     0.560   0.293  0.377  3.153   1.562  0.083  0.063      0.694
+noise     0.891     0.329   0.199  0.162  1.597   0.826  0.088  0.225      0.655
+embed     0.895     0.442   0.240  0.265  2.569   1.345  0.086  0.069      0.888
+
+S1 accuracy vs LightGBM -1.59 [-1.992 -1.204], vs none -0.56 [-0.792 -0.34 ]: True
+S2 agreement vs none +0.136 [0.129 0.143], higher in 4/4: True
+S3 vs embed +0.111 [0.104 0.118]: True
+S4 features beyond chance 1.39x [1.355 1.435], error 0.083: True
+S5 intervals: True
+separate: features vs embed 1.16x [1.131 1.192], higher in 4/4: may be claimed
+reported: features vs LightGBM 2.21x [2.131 2.285]
+VERDICT: CONFIRMED
+pilot 5632 training apps, 5713 evaluation apps, 4907 packages
+40 59s
+41 60s
+42 58s
+43 65s
+            acc  reappear  chance  above   good  beyond  error  empty  influence
+match                                                                           
+LightGBM  0.863     0.383   0.227  0.201  1.517   0.898  0.086  0.276      0.880
+none      0.833     0.482   0.251  0.309  2.945   1.608  0.078  0.032      0.843
+rerun     0.824     0.575   0.306  0.387  3.686   1.935  0.085  0.034      0.744
+noise     0.827     0.429   0.252  0.237  2.785   1.421  0.085  0.031      0.735
+embed     0.828     0.521   0.274  0.340  3.663   2.004  0.083  0.026      0.868
+
+S1 accuracy vs LightGBM -3.91 [-5.167 -2.703], vs none -0.82 [-1.203 -0.455]: False
+S2 agreement vs none +0.079 [0.069 0.089], higher in 4/4: False
+S3 vs embed +0.048 [0.037 0.058]: False
+S4 features beyond chance 1.20x [1.159 1.248], error 0.085: False
+S5 intervals: True
+separate: features vs embed 0.97x [0.938 0.995], higher in 1/4: may NOT be claimed
+reported: features vs LightGBM 2.16x [2.068 2.251]
+VERDICT: NOT CONFIRMED
