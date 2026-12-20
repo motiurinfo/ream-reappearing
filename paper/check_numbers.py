@@ -1,5 +1,6 @@
 """Recomputes the numbers quoted in the text of main.tex from results/ and prints them beside the quoted value.
 Run from the project root: python paper/check_numbers.py"""
+import re
 import numpy as np, pandas as pd
 R = "results/"; bad = 0
 def ck(what, quoted, value, tol):
@@ -43,6 +44,8 @@ for k, fa_, ff, sm, rp, fs, fr, nr, r1, r2, r3 in (("lgbm", 9, .1, 28, 59, 2.3, 
     ck(k + " rule: reported matches", rp, 100 * u.hit_filter, .5); ck(k + " rule: same-length false alarms", fs, 100 * u.fa_same, .05); ck(k + " rule: reported false alarms", fr, 100 * u.fa_filter, .05)
     ck(k + " rule: no rule", nr, 100 * (1 - u.coverage), .5); ck(k + " rule: R1 seeds", r1, (q.hit_filter > q.hit_same).sum(), 0); ck(k + " rule: R2 seeds", r2, (q.hit_filter > q.hit_full).sum(), 0)
     ck(k + " rule: false-alarm ratio", r3, u.fa_filter / u.fa_same, .05); ck(k + " rule: about twice", 1, 1.9 <= u.hit_filter / u.hit_same <= 2.2, 0)
+t = open(R + "rule_firing/breakdown.txt").read(); v = [float(x) for x in re.findall(r"stay absent: filter ([0-9.]+)", t)]
+ck("lgbm rule: absent conditions", 3, 100 * v[0], .5); ck("mlp rule: absent conditions", 24, 100 * v[1], .5)
 # --- final test
 import re
 g = pd.read_csv(R + "guarantee/confirm/guarantee.csv"); o = g.assign(over=g.expl > .1).groupby(["det", "goal", "score"])[["err", "expl", "over", "good", "empty"]].mean(); p = pd.read_csv(R + "guarantee/confirm/pairs.csv").groupby(["det", "goal", "score", "pairs"])[["err", "good", "empty"]].mean()

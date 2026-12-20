@@ -1,0 +1,11 @@
+== lgbm
+share of conditions that ask a call to stay absent: filter 0.026, same 0.025
+rules made only of such conditions: filter 0.015, same 0.017
+false alarms, rules with only absent conditions: filter 0.035, same 0.024
+false alarms, rules with at least one used call: filter 0.048, same 0.023
+
+== mlp
+share of conditions that ask a call to stay absent: filter 0.238, same 0.155
+rules made only of such conditions: filter 0.192, same 0.117
+false alarms, rules with only absent conditions: filter 0.598, same 0.388
+false alarms, rules with at least one used call: filter 0.116, same 0.043

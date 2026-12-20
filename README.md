@@ -133,6 +133,7 @@ python experiments/correlated/run.py 600 10 confirm out/correlated
 python experiments/guarantee/run.py sealed 700 10 out/guarantee
 python experiments/stable_detector/confirm.py sealed 800 10 out/detector
 python experiments/rule_firing/run.py 900 10 out/rule_firing
+python experiments/rule_firing/breakdown.py 900 10 out/rule_firing/breakdown.txt   # descriptive, no criteria
 ```
 
 The random forest was run with five seeds: `rf 200 5`, `rf 300 5` and `rf 400 5` in the
