@@ -38,6 +38,11 @@ C = {k: pd.read_csv(R + f"followup_rerun/krono_{k}_correct.csv") for k in D}; q 
 for n, a, b in (("$n$ random features outside the top 10", "kept", "random"), ("$n$ largest by attribution", "kept", "topshap"), ("$n$ strongest dropped features", "kept_full", "dropped_full")):
     rows.append([n] + [x2(q(k, r)[a] / q(k, r)[b]) for r in "AB" for k in D])
 tab("influence", "l" + "rrr@{\\hskip 12pt}rrr", "& \\multicolumn{3}{c}{Explained run} & \\multicolumn{3}{c}{Rerun}\\\\\n Kept features compared with & LGB & NN & RF & LGB & NN & RF ", rows)
+# --- rule firing
+P = {k: pd.read_csv(R + f"rule_firing/{k}_per_seed.csv").mean() for k in D[:2]}; rows = []
+for n, h, l in (("Full top 10, all detected malware", "full_all", "len_full"), ("Full top 10, apps with a reported rule", "full", None), ("Same length, largest attribution", "same", "len_filter"), ("Reported features only", "filter", "len_filter")):
+    rows.append([n] + [z for k in D[:2] for z in ("--" if l is None else f"{P[k][l]:.1f}", p1(P[k]["hit_" + h]), p1(P[k]["fa_" + h]))])
+tab("rule_firing", "l" + "rrr@{\\hskip 12pt}rrr", "& \\multicolumn{3}{c}{LightGBM} & \\multicolumn{3}{c}{Neural network}\\\\\n Rule built from & Length & Matches & False alarms & Length & Matches & False alarms ", rows)
 
 # --- newer apps
 rows = []

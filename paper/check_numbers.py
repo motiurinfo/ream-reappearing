@@ -36,6 +36,13 @@ x = d[(d.det == "lgbm") & (d.y == 1)]; g = x.groupby("fam").good.mean()[x.groupb
 F = pd.read_csv(R + "breakdown/features.csv").set_index("name"); g = d[d.det == "lgbm"].groupby("feat").good.mean(); ck("fsync", 88, 100 * g[F.feat["fsync"]], .5); ck("clock_gettime", 8, 100 * g[F.feat["clock_gettime"]], .55); ck("clock_gettime device", 99, 100 * F.on_real["clock_gettime"], .5); ck("clock_gettime emulator", 44, 100 * F.on_emu["clock_gettime"], .5)
 m = pd.read_csv(R + "confirm_rerun/cccs_main.csv").query("alpha==.1"); u = m.drop_duplicates("seed"); ck("cccs reappear", 83, 100 * u.replic.mean(), .5); ck("cccs accuracy", 47, 100 * u.accA.mean(), .5); g = m[m.calib == "real"].pivot(index="seed", columns="score", values="good"); ck("cccs ratio", 1.35, g["learned-nosyn"].mean() / g["synthetic"].mean(), .005); ck("cccs wins", 7, (g["learned-nosyn"] > g["synthetic"]).sum(), 0)
 e = m[m.calib != "real"].groupby("calib").risk.mean() * 100; ck("cccs noise min", 3, e.min(), .5); ck("cccs noise max", 13, e.max(), .5)
+# --- rule firing (Section "Do rules written from the explanation still match?")
+for k, fa_, ff, sm, rp, fs, fr, nr, r1, r2, r3 in (("lgbm", 9, .1, 28, 59, 2.3, 4.8, 14, 10, 10, 2.1), ("mlp", 14, .8, 38, 80, 8.4, 20.8, 18, 10, 10, 2.5)):
+    q = pd.read_csv(R + f"rule_firing/{k}_per_seed.csv"); u = q.mean()
+    ck(k + " rule: full matches", fa_, 100 * u.hit_full_all, .5); ck(k + " rule: full false alarms", ff, 100 * u.fa_full_all, .05); ck(k + " rule: same-length matches", sm, 100 * u.hit_same, .5)
+    ck(k + " rule: reported matches", rp, 100 * u.hit_filter, .5); ck(k + " rule: same-length false alarms", fs, 100 * u.fa_same, .05); ck(k + " rule: reported false alarms", fr, 100 * u.fa_filter, .05)
+    ck(k + " rule: no rule", nr, 100 * (1 - u.coverage), .5); ck(k + " rule: R1 seeds", r1, (q.hit_filter > q.hit_same).sum(), 0); ck(k + " rule: R2 seeds", r2, (q.hit_filter > q.hit_full).sum(), 0)
+    ck(k + " rule: false-alarm ratio", r3, u.fa_filter / u.fa_same, .05); ck(k + " rule: about twice", 1, 1.9 <= u.hit_filter / u.hit_same <= 2.2, 0)
 # --- final test
 import re
 g = pd.read_csv(R + "guarantee/confirm/guarantee.csv"); o = g.assign(over=g.expl > .1).groupby(["det", "goal", "score"])[["err", "expl", "over", "good", "empty"]].mean(); p = pd.read_csv(R + "guarantee/confirm/pairs.csv").groupby(["det", "goal", "score", "pairs"])[["err", "good", "empty"]].mean()

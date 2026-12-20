@@ -1,0 +1,11 @@
+\begin{tabular}{lrrr@{\hskip 12pt}rrr}
+\toprule
+& \multicolumn{3}{c}{LightGBM} & \multicolumn{3}{c}{Neural network}\\
+ Rule built from & Length & Matches & False alarms & Length & Matches & False alarms \\
+\midrule
+Full top 10, all detected malware & 7.8 & 8.8 & 0.1 & 6.8 & 13.8 & 0.8 \\
+Full top 10, apps with a reported rule & -- & 9.0 & 0.0 & -- & 14.8 & 0.7 \\
+Same length, largest attribution & 2.9 & 28.4 & 2.3 & 1.9 & 37.5 & 8.4 \\
+Reported features only & 2.9 & 58.6 & 4.8 & 1.9 & 79.6 & 20.8 \\
+\bottomrule
+\end{tabular}

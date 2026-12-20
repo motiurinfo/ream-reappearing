@@ -29,6 +29,11 @@ explained; the emulator run is the rerun.
   features that are likely to reappear, or none. On held-out apps of the same period, the
   average share that fails to reappear stays below the 10% target. About 500 apps executed
   in both environments are enough for this. New apps need only one run.
+- **Rules from the explanation.** Rules built from the reported features match the same app
+  on the emulator for 59% (LightGBM) and 80% (neural network) of apps, against 28% and 38%
+  for rules of the same length and 9% and 14% for rules from the full top 10. They also fire
+  on more benign apps (4.8% and 20.8%, against 2.3% and 8.4%), so they are a starting point,
+  not a finished rule.
 - **Training the detector.** A network trained so that its explanations agree across the
   two runs raises agreement above chance from 0.23 to 0.39 on apps not used before. It
   costs 1.3 points of accuracy against LightGBM, and its top features influence the output
@@ -53,6 +58,7 @@ experiments/            # one folder per test; DECISION_RULE.md holds its criter
   sealed_time/          #   newer apps, 2014-2020
   guarantee/            #   error among explained apps; number of pairs needed
   stable_detector/      #   detector trained for repeatable explanations
+  rule_firing/          #   do rules built from the explanation match again?
   pilot_rerun/ dev_v2/  #   development on pilot apps only
   gate1/                #   earlier tests that led to this study (Appendix A)
 results/                # saved output of every test; FINAL_TEST_RESULT.md
@@ -101,6 +107,7 @@ python experiments/correlated/analyse.py results/correlated
 python experiments/sealed_time/analyse_sealed.py results/sealed_time
 python experiments/guarantee/analyse.py results/guarantee/confirm
 python experiments/stable_detector/analyse_confirm.py results/stable_detector/confirm
+python experiments/rule_firing/analyse.py results/rule_firing
 ```
 
 `paper/main.tex` uses Elsevier's `cas-sc` class, which is not included here. To compile it,
@@ -125,6 +132,7 @@ python experiments/synthetic_control/run_control.py confirm lgbm,mlp 400 10 out/
 python experiments/correlated/run.py 600 10 confirm out/correlated
 python experiments/guarantee/run.py sealed 700 10 out/guarantee
 python experiments/stable_detector/confirm.py sealed 800 10 out/detector
+python experiments/rule_firing/run.py 900 10 out/rule_firing
 ```
 
 The random forest was run with five seeds: `rf 200 5`, `rf 300 5` and `rf 400 5` in the

@@ -1,0 +1,33 @@
+== LightGBM: 14246 detected malware apps over 10 seeds
+mean over seeds (min-max):
+  coverage      0.858 (0.791-0.912)
+  len_full      7.819 (7.398-8.180)
+  len_filter    2.859 (2.535-3.295)
+  hit_full_all  0.088 (0.064-0.130)
+  hit_full      0.090 (0.063-0.135)
+  hit_same      0.284 (0.271-0.305)
+  hit_filter    0.586 (0.398-0.782)
+  fa_full_all   0.001 (0.000-0.004)
+  fa_full       0.000 (0.000-0.000)
+  fa_same       0.023 (0.019-0.027)
+  fa_filter     0.048 (0.025-0.069)
+R1 filter hit > same-length hit in 10 of 10 seeds: MET
+R2 filter hit > full hit (same apps) in 10 of 10 seeds: MET
+R3 false alarms filter / same-length = 2.08 (limit 1.5): NOT MET
+
+== Neural network: 14293 detected malware apps over 10 seeds
+mean over seeds (min-max):
+  coverage      0.818 (0.747-0.895)
+  len_full      6.781 (6.333-7.038)
+  len_filter    1.935 (1.554-2.526)
+  hit_full_all  0.138 (0.106-0.175)
+  hit_full      0.148 (0.092-0.212)
+  hit_same      0.375 (0.267-0.502)
+  hit_filter    0.796 (0.607-0.891)
+  fa_full_all   0.008 (0.004-0.011)
+  fa_full       0.007 (0.002-0.010)
+  fa_same       0.084 (0.038-0.135)
+  fa_filter     0.208 (0.111-0.287)
+R1 filter hit > same-length hit in 10 of 10 seeds: MET
+R2 filter hit > full hit (same apps) in 10 of 10 seeds: MET
+R3 false alarms filter / same-length = 2.48 (limit 1.5): NOT MET

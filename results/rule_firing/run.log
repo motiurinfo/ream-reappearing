@@ -1,0 +1,21 @@
+DECISION_RULE.md sha256 48aa40b6b75295bcfe465eed8b7246aa14fb1e91da486b0c57cf486769b8dffd
+lgbm 900 1402 detected malware apps, 3143 benign test apps, 4s
+lgbm 901 1424 detected malware apps, 3179 benign test apps, 4s
+lgbm 902 1430 detected malware apps, 3167 benign test apps, 4s
+lgbm 903 1488 detected malware apps, 3139 benign test apps, 4s
+lgbm 904 1438 detected malware apps, 3163 benign test apps, 4s
+lgbm 905 1366 detected malware apps, 3215 benign test apps, 4s
+lgbm 906 1464 detected malware apps, 3154 benign test apps, 4s
+lgbm 907 1361 detected malware apps, 3209 benign test apps, 4s
+lgbm 908 1447 detected malware apps, 3167 benign test apps, 4s
+lgbm 909 1426 detected malware apps, 3157 benign test apps, 4s
+mlp 900 1439 detected malware apps, 3143 benign test apps, 3s
+mlp 901 1430 detected malware apps, 3179 benign test apps, 3s
+mlp 902 1427 detected malware apps, 3167 benign test apps, 2s
+mlp 903 1423 detected malware apps, 3139 benign test apps, 2s
+mlp 904 1444 detected malware apps, 3163 benign test apps, 3s
+mlp 905 1343 detected malware apps, 3215 benign test apps, 2s
+mlp 906 1492 detected malware apps, 3154 benign test apps, 2s
+mlp 907 1356 detected malware apps, 3209 benign test apps, 2s
+mlp 908 1440 detected malware apps, 3167 benign test apps, 2s
+mlp 909 1499 detected malware apps, 3157 benign test apps, 3s
