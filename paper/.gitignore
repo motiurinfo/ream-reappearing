@@ -13,3 +13,13 @@
 *.600gf
 *.600pk
 *.tfm
+
+# Kept locally for compiling and submission, not published here:
+# Elsevier's cas template (on Overleaf and CTAN), compiled output, highlights
+cas-sc.cls
+cas-common.sty
+cas-model2-names.bst
+thumbnails/
+main.pdf
+main.bbl
+highlights.txt

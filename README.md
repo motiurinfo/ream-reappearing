@@ -53,7 +53,7 @@ experiments/            # one folder per test; DECISION_RULE.md holds its criter
   pilot_rerun/ dev_v2/  #   development on pilot apps only
   gate1/                #   earlier tests that led to this study (Appendix A)
 results/                # saved output of every test; FINAL_TEST_RESULT.md
-paper/                  # LaTeX source of the paper (Overleaf-ready); builds its tables and figures, checks its numbers
+paper/                  # LaTeX text of the paper; builds its tables and figures, checks its numbers
 data/                   # datasets go here (not included)
 ```
 
@@ -99,6 +99,9 @@ python experiments/sealed_time/analyse_sealed.py results/sealed_time
 python experiments/guarantee/analyse.py results/guarantee/confirm
 python experiments/stable_detector/analyse_confirm.py results/stable_detector/confirm
 ```
+
+`paper/main.tex` uses Elsevier's `cas-sc` class, which is not included here. To compile it,
+open it on Overleaf or add the class files from the Elsevier template on CTAN (`els-cas-templates`).
 
 ## Run the experiments again
 
